@@ -1384,7 +1384,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #75ff1f;
+  background: #c81cc8;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -3599,6 +3599,25 @@ ul.main-menu.menu {
   color: #062018 !important;
   box-shadow: 0 0 16px rgba(0,255,136,0.45) !important;
 }
+/* 按钮组：下载 + 看教程 */
+.res-actions {
+  flex: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+/* 次要按钮（看教程），描边样式，不抢下载按钮的视觉 */
+.res-btn-ghost {
+  background: transparent !important;
+  border-color: rgba(0,255,136,0.35) !important;
+  color: #00b368 !important;
+}
+.res-btn-ghost:hover {
+  background: rgba(0,255,136,0.16) !important;
+  border-color: #0f8 !important;
+  color: #00b368 !important;
+  box-shadow: none !important;
+}
 @media (max-width: 640px) {
   .res-card {
     display: flex;
@@ -3606,8 +3625,12 @@ ul.main-menu.menu {
     justify-content: center;
     padding: 12px 14px !important;
   }
-  .res-btn {
+  .res-actions {
     width: 100% !important;
+  }
+  .res-actions .res-btn {
+    flex: 1 1 0 !important;
+    width: auto !important;
     text-align: center !important;
   }
 }

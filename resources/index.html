@@ -27,7 +27,7 @@
 <meta property="og:description" content="这里放我做的工具、插件、示例工程和素材，点「下载」直接保存。链接失效，或者想要某个资源，在下面留言就行。 下载 还没有上传，正在整理，弄好就放上来。   说明 文件托管在 GitHub Pages，国内直连可能偏慢，下载慢的话挂个代理。 超过 50 MB 的大文件放 GitHub Releases，仓库里只留小文件，避免把构建和仓库撑大。 转载或二次分发，注明出处即可。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-08-26T08:14:26.000Z">
-<meta property="article:modified_time" content="2026-12-06T12:15:57.318Z">
+<meta property="article:modified_time" content="2026-12-06T12:34:37.244Z">
 <meta property="article:author" content="阅处">
 <meta name="twitter:card" content="summary">
 
@@ -265,10 +265,13 @@
   分类名用英文字母，页面标题会自动翻译：tools→工具、plugins→插件、examples→示例工程、assets→素材、other→其他。
   想加新分类，随便传一个没见过的分类名就行，脚本会自动建小节。
 
-  .\add-resource.ps1 -File .\course-helper.zip -Desc "课程助手插件" -Version v1.0 -Category tools
+  .\add-resource.ps1 -File .\course-helper.zip -Desc "课程助手插件" -Version v1.0 -Category tools -Post course-helper-tutorial
+
+  -Post 是配套教程：可以写文章文件名（不带 .md，脚本会用文章里的 date 推算链接），
+  也可以直接写 /2026/12/06/xxx/ 这种站内路径，或完整 https 链接（比如 B 站视频）。
 
   不加 -Category 的文件归到「其他」，直接放在 source\resources\ 根目录。
-  手写卡片也可以，放进对应小节即可：
+  手写卡片也可以，放进对应小节即可（只要下载就省掉「看教程」那个 a 标签）：
 
   <div class="res-card">
     <div class="res-icon">📦</div>
@@ -276,7 +279,10 @@
       <div class="res-name">course-helper.zip</div>
       <div class="res-desc">课程助手插件 · v1.0 · 32 KB · 2026-12-06</div>
     </div>
-    <a class="res-btn" href="/resources/tools/course-helper.zip">下载</a>
+    <div class="res-actions">
+      <a class="res-btn" href="/resources/tools/course-helper.zip">下载</a>
+      <a class="res-btn res-btn-ghost" href="/2026/12/06/course-helper-tutorial/">看教程</a>
+    </div>
   </div>
 -->
 
