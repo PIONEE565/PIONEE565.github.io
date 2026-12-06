@@ -4,13 +4,27 @@
   
     
     <entry>
-      <title></title>
-      <link href="/2026/12/06/%E6%96%B0%E5%BB%BA%20%E6%96%87%E6%9C%AC%E6%96%87%E6%A1%A3/"/>
-      <url>/2026/12/06/%E6%96%B0%E5%BB%BA%20%E6%96%87%E6%9C%AC%E6%96%87%E6%A1%A3/</url>
+      <title>我的第一篇教程</title>
+      <link href="/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/"/>
+      <url>/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/</url>
       
-        <content type="html"><![CDATA[<p>31145</p>]]></content>
+        <content type="html"><![CDATA[]]></content>
       
       
+      <categories>
+          
+          <category> 教程 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> hexo </tag>
+            
+            <tag> 博客 </tag>
+            
+        </tags>
       
     </entry>
     
