@@ -1384,7 +1384,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #fffff9;
+  background: #5e4a26;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -3524,6 +3524,16 @@ ul.main-menu.menu {
    5. 资源页：下载卡片
    卡片结构见 source/resources/index.md
    ========================================== */
+.res-empty {
+  margin: 22px 0 !important;
+  padding: 26px 16px !important;
+  border: 1px dashed rgba(128,128,128,0.28) !important;
+  border-radius: 14px !important;
+  font-size: 13px !important;
+  letter-spacing: 0.04em !important;
+  opacity: 0.55 !important;
+  text-align: center !important;
+}
 .res-card {
   display: flex !important;
   align-items: center !important;
