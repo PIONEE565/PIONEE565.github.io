@@ -1384,7 +1384,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #ffa220;
+  background: #fffff9;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -3519,6 +3519,87 @@ ul.main-menu.menu {
   border-bottom: none !important;
   border: none !important;
   box-shadow: none !important; /* 防止是阴影产生的线条 */
+}
+/* ==========================================
+   5. 资源页：下载卡片
+   卡片结构见 source/resources/index.md
+   ========================================== */
+.res-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 14px 18px !important;
+  margin: 12px 0 !important;
+  border: 1px solid rgba(0,255,136,0.22) !important;
+  border-radius: 14px !important;
+  background: rgba(128,128,128,0.07) !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease !important;
+}
+.res-card:hover {
+  border-color: rgba(0,255,136,0.6) !important;
+  box-shadow: 0 0 18px rgba(0,255,136,0.16) !important;
+  transform: translateY(-2px) !important;
+}
+.res-icon {
+  flex: none !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  border-radius: 10px !important;
+  background: rgba(0,255,136,0.1) !important;
+}
+.res-main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.res-name {
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: inherit !important;
+  word-break: break-all !important;
+}
+.res-desc {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  opacity: 0.62 !important;
+  margin-top: 3px !important;
+}
+.res-btn {
+  flex: none !important;
+  padding: 7px 18px !important;
+  border: 1px solid rgba(0,255,136,0.45) !important;
+  border-radius: 999px !important;
+  background: rgba(0,255,136,0.12) !important;
+  color: #00b368 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: all 0.25s ease !important;
+}
+.res-btn:hover {
+  background: #0f8 !important;
+  border-color: #0f8 !important;
+  color: #062018 !important;
+  box-shadow: 0 0 16px rgba(0,255,136,0.45) !important;
+}
+@media (max-width: 640px) {
+  .res-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 14px !important;
+  }
+  .res-btn {
+    width: 100% !important;
+    text-align: center !important;
+  }
 }
 @keyframes spin {
   to {
