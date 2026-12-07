@@ -17,7 +17,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"pionee.com.cn","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":280,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"utterances","storage":true,"lazyload":false,"nav":null,"activeClass":"utterances"},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"manual","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"pionee.com.cn","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":280,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"utterances","storage":true,"lazyload":false,"nav":null,"activeClass":"utterances"},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"manual","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/config.js" defer></script>
 
     <meta name="description" content="欢迎来到阅处的个人博客">
 <meta property="og:type" content="website">
@@ -350,11 +350,59 @@
 
 
 <style>
+.home-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 280px;
+  grid-template-areas: "left posts right";
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.home-col-left {
+  grid-area: left;
+  position: sticky;
+  top: 84px;
+  min-width: 0;
+}
+
+.home-col-right {
+  grid-area: posts;
+  min-width: 0;
+}
+
+.home-col-archive {
+  grid-area: right;
+  position: sticky;
+  top: 84px;
+  min-width: 0;
+}
+
+.home-archive {
+  margin: 0 !important;
+}
+
+.home-col-right .post-block {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 14px !important;
+}
+
+.home-col-right .post-block:last-of-type {
+  margin-bottom: 0 !important;
+}
+
+.home-col-right .pagination {
+  margin-top: 10px !important;
+}
+
 .home-widgets {
   box-sizing: border-box;
-  width: 92%;
-  margin: 3px auto 12px;
-  padding: 18px 21px 14px;
+  width: 100%;
+  margin: 0;
+  padding: 18px 18px 16px;
   border: 1px solid rgba(0, 255, 200, 0.25);
   border-radius: 10px;
   background: rgba(15, 20, 30, 0.55);
@@ -362,8 +410,35 @@
   text-align: left;
 }
 
-.hw-section + .hw-section {
-  margin-top: 18px;
+.hw-author {
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+.hw-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(0, 255, 200, 0.35);
+  box-shadow: 0 0 14px rgba(0, 255, 200, 0.18);
+}
+
+.hw-name {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hw-desc {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.6;
+}
+
+.hw-section {
+  margin-top: 16px;
   padding-top: 14px;
   border-top: 1px dashed rgba(128, 128, 128, 0.22);
 }
@@ -383,19 +458,19 @@
 .hw-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 8px;
 }
 
 .hw-tag {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border: 1px solid hsl(var(--h), 65%, 55%, 0.45);
   border-radius: 999px;
   background: hsl(var(--h), 65%, 55%, 0.14);
   color: hsl(var(--h), 78%, 82%) !important;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.7;
   text-decoration: none !important;
   white-space: nowrap;
@@ -414,26 +489,31 @@
 }
 
 .hw-cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .hw-cats li {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
-  border: 1px solid rgba(0, 255, 200, 0.22);
-  border-radius: 8px;
-  background: rgba(0, 255, 200, 0.06);
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 2px;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.16);
   font-size: 13px;
+  line-height: 1.5;
+}
+
+.hw-cats li:last-child {
+  border-bottom: none;
 }
 
 .hw-cats a {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-decoration: none !important;
   color: inherit;
 }
@@ -443,7 +523,8 @@
 }
 
 .hw-cats .count {
-  padding: 0 7px;
+  flex: none;
+  padding: 1px 7px;
   border-radius: 999px;
   background: rgba(0, 255, 136, 0.14);
   color: #00c97a;
@@ -452,18 +533,135 @@
 
 .hw-empty {
   font-size: 12px;
+  line-height: 1.6;
   opacity: 0.5;
 }
 
-@media (max-width: 767px) {
-  .home-widgets {
-    width: calc(100% - 20px) !important;
-    margin: 8px auto !important;
+/* 右栏顶部的归档卡片 */
+.home-archive {
+  box-sizing: border-box;
+  margin: 0 0 14px;
+  padding: 16px 20px 10px;
+  border: 1px solid rgba(0, 255, 200, 0.25);
+  border-radius: 10px;
+  background: rgba(15, 20, 30, 0.55);
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.08), inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.arc-tip {
+  padding: 6px 0 10px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.arc-year {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #00ff88;
+}
+
+.arc-year em {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(0, 255, 136, 0.14);
+  color: #00c97a;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.arc-list {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.arc-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.16);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.arc-list li:last-child {
+  border-bottom: none;
+}
+
+.arc-list .arc-date {
+  flex: none;
+  width: 46px;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.arc-list a {
+  overflow: hidden;
+  text-decoration: none !important;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arc-list a:hover {
+  color: #00ff88;
+}
+
+/* 中等屏幕：归档降级到左栏下面，文章占右半 */
+@media (max-width: 1199px) {
+  .home-grid {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-areas:
+      "left posts"
+      "right posts";
+  }
+
+  .home-col-archive {
+    position: static;
+  }
+}
+
+/* 手机：全部单栏，顺序是 作者/标签/分类 → 归档 → 文章 */
+@media (max-width: 991px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "right"
+      "posts";
+  }
+
+  .home-col-left {
+    position: static;
+  }
+}
+
+/* 三栏需要更宽的内容区，否则中间文章卡片会被挤扁 */
+@media (min-width: 1200px) {
+  .main-inner.index {
+    width: 1180px !important;
+  }
+}
+
+@media (min-width: 1400px) {
+  .main-inner.index {
+    width: 1280px !important;
   }
 }
 </style>
 
 <div class="home-widgets" id="home-widgets" style="display:none">
+  <div class="hw-author">
+    <img class="hw-avatar" src="/images/actvy.jpg" alt="阅处">
+    <div class="hw-name">阅处</div>
+    <div class="hw-desc">欢迎来到阅处的个人博客</div>
+  </div>
+
   <div class="hw-section">
     <div class="hw-title"><i class="fa fa-tags fa-fw"></i>标签</div>
     <div class="hw-empty">还没有标签，写文章时在 front matter 里加 <code>tags: [hexo]</code> 就会出现在这里。</div>
@@ -477,28 +675,117 @@
   </div>
 </div>
 
+<div class="home-archive" id="home-archive" style="display:none">
+  <div class="hw-title"><i class="fa fa-archive fa-fw"></i>归档</div>
+  <div id="arc-body"><div class="arc-tip">加载中…</div></div>
+</div>
+
 <script>
   (function () {
     var box = document.getElementById('home-widgets');
+    var archive = document.getElementById('home-archive');
     if (!box) return;
 
     var path = window.location.pathname;
     var isHome = path === '/' || path === '/index.html' || /^\/page\/\d+\/?$/.test(path);
+    var main = document.querySelector('.main-inner');
 
-    if (!isHome) {
-      box.parentNode.removeChild(box);
+    if (!isHome || !main) {
+      if (box.parentNode) box.parentNode.removeChild(box);
+      if (archive && archive.parentNode) archive.parentNode.removeChild(archive);
       return;
     }
 
-    box.style.display = '';
-    var main = document.querySelector('.main-inner');
-    if (!main) return;
+    var posts = Array.prototype.slice.call(main.querySelectorAll('.post-block'));
+    var pagination = main.querySelector('.pagination');
 
-    var firstPost = main.querySelector('.post-block');
-    if (firstPost) {
-      main.insertBefore(box, firstPost);
-    } else {
-      main.appendChild(box);
+    if (!posts.length) {
+      box.style.display = '';
+      return;
+    }
+
+    var grid = document.createElement('div');
+    grid.className = 'home-grid';
+
+    var left = document.createElement('div');
+    left.className = 'home-col-left';
+
+    var right = document.createElement('div');
+    right.className = 'home-col-right';
+
+    var archiveCol = document.createElement('div');
+    archiveCol.className = 'home-col-archive';
+
+    box.style.display = '';
+    left.appendChild(box);
+
+    if (archive) {
+      archive.style.display = '';
+      archiveCol.appendChild(archive);
+    }
+
+    posts.forEach(function (post) {
+      right.appendChild(post);
+    });
+
+    if (pagination) {
+      right.appendChild(pagination);
+    }
+
+    grid.appendChild(left);
+    grid.appendChild(right);
+    if (archive) {
+      grid.appendChild(archiveCol);
+    }
+
+    main.innerHTML = '';
+    main.appendChild(grid);
+
+    if (archive) {
+      renderArchive();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"]/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+      });
+    }
+
+    function renderArchive() {
+      var body = document.getElementById('arc-body');
+      if (!body) return;
+
+      fetch('/posts-data.json', { cache: 'no-cache' })
+        .then(function (res) { return res.json(); })
+        .then(function (list) {
+          if (!list || !list.length) {
+            body.innerHTML = '<div class="arc-tip">还没有文章。</div>';
+            return;
+          }
+
+          var years = {};
+          list.forEach(function (post) {
+            var year = post.date.slice(0, 4);
+            if (!years[year]) years[year] = [];
+            years[year].push(post);
+          });
+
+          var html = '';
+          Object.keys(years).sort().reverse().forEach(function (year) {
+            var items = years[year];
+            html += '<div class="arc-year">' + year + '<em>' + items.length + '</em></div><ul class="arc-list">';
+            items.forEach(function (post) {
+              html += '<li><span class="arc-date">' + post.date.slice(5) + '</span>' +
+                '<a href="' + post.url + '">' + escapeHtml(post.title) + '</a></li>';
+            });
+            html += '</ul>';
+          });
+
+          body.innerHTML = html;
+        })
+        .catch(function () {
+          body.innerHTML = '<div class="arc-tip">归档数据加载失败。</div>';
+        });
     }
   })();
 </script>
