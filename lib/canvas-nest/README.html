@@ -563,6 +563,76 @@
   box-shadow: 0 0 20px rgba(0, 255, 200, 0.08), inset 0 0 20px rgba(0, 0, 0, 0.8);
 }
 
+/* 右栏「资源」卡片，样式和归档卡一致 */
+.home-res {
+  box-sizing: border-box;
+  margin: 14px 0 0;
+  padding: 16px 20px 10px;
+  border: 1px solid rgba(0, 255, 200, 0.25);
+  border-radius: 10px;
+  background: rgba(15, 20, 30, 0.55);
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.08), inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.res-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.res-list li + li {
+  border-top: 1px dashed rgba(128, 128, 128, 0.16);
+}
+
+.res-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 2px;
+  text-decoration: none !important;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.res-item:hover {
+  color: #00ff88;
+}
+
+.res-item i {
+  flex: none;
+  color: #00c97a;
+}
+
+.res-item .res-name {
+  flex: 1;
+  overflow: hidden;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.res-item .res-size {
+  flex: none;
+  font-size: 11px;
+  opacity: 0.5;
+}
+
+.res-item .res-desc {
+  font-size: 12px;
+  opacity: 0.55;
+}
+
+.res-group-title {
+  margin: 6px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.res-group-title i {
+  margin-right: 6px;
+  color: #00ff88;
+}
+
 .arc-tip {
   padding: 6px 0 10px;
   font-size: 12px;
@@ -694,11 +764,23 @@
   <div class="hw-title"><i class="fa fa-archive fa-fw"></i>归档</div>
   <div id="arc-body"><div class="arc-tip">加载中…</div></div>
 </div>
+<div class="home-res" id="home-res" style="display:none">
+  <div class="hw-title"><i class="fa fa-download fa-fw"></i>资源</div>
+  <ul class="res-list">
+    <li>
+      <a class="res-item" href="https://github.com/PIONEE565/PIONEE565.github.io/releases/download/v1.0.0/python.zip" target="_blank" rel="noopener">
+        <i class="fa fa-file-archive-o fa-fw"></i>
+        <span class="res-name">python.zip<span class="res-desc"> · Python 环境相关资源</span></span><span class="res-size">2.3 MB</span>
+      </a>
+    </li>
+  </ul>
+</div>
 
 <script>
   (function () {
     var box = document.getElementById('home-widgets');
     var archive = document.getElementById('home-archive');
+    var resCard = document.getElementById('home-res');
     if (!box) return;
 
     var path = window.location.pathname;
@@ -708,6 +790,7 @@
     if (!isHome || !main) {
       if (box.parentNode) box.parentNode.removeChild(box);
       if (archive && archive.parentNode) archive.parentNode.removeChild(archive);
+      if (resCard && resCard.parentNode) resCard.parentNode.removeChild(resCard);
       return;
     }
 
@@ -739,6 +822,11 @@
       archiveCol.appendChild(archive);
     }
 
+    if (resCard) {
+      resCard.style.display = '';
+      archiveCol.appendChild(resCard);
+    }
+
     posts.forEach(function (post) {
       right.appendChild(post);
     });
@@ -749,7 +837,7 @@
 
     grid.appendChild(left);
     grid.appendChild(right);
-    if (archive) {
+    if (archive || resCard) {
       grid.appendChild(archiveCol);
     }
 
