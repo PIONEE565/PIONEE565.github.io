@@ -1384,7 +1384,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #428fe8;
+  background: #50a61a;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -1633,6 +1633,7 @@ pre code {
   border: 2px solid #333;
   max-width: 96px;
   padding: 2px;
+  border-radius: 50%;
 }
 .site-author-name {
   color: #f5f5f5;
@@ -3585,6 +3586,7 @@ ul.main-menu.menu {
     background: #2a2a3c !important;
   }
 }
+/* 彻底隐藏页脚（版权/字数/访问量/驱动声明） */
 .footer {
   display: none !important;
 }
