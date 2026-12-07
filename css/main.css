@@ -1384,7 +1384,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #4636ff;
+  background: #faffff;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -2908,11 +2908,20 @@ header.header {
 }
 /**
  * Hexo NexT 主题自定义样式表（整理版）
- * 风格：暗色科幻 + 青色(#00ffcc)高亮 + 玻璃拟态
+ * 风格：暗色科幻 + 青色高亮 + 玻璃拟态
+ *
+ * 结构：
+ *   一、全站基础样式（桌面和手机都生效）
+ *   二、平板与手机（≤991px）
+ *   三、手机（≤767px）
+ *   四、小屏补充（≤640px）
+ *
+ * 注意：第一节里有一部分规则本来是照着手机写的，但去掉会让桌面端错位，
+ *      所以保留为全站规则；改动前请桌面和手机两种宽度都看一眼。
  */
-/* ==========================================
-   1. 全局滚动条修复
-   ========================================== */
+/* ============================================================
+   一、全站基础样式
+   ============================================================ */
 html,
 body {
   overflow-x: hidden !important;
@@ -2930,23 +2939,6 @@ body {
   position: relative !important;
   margin: 0 !important;
   padding: 0 !important;
-}
-.header-inner {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  width: 100% !important;
-  max-width: 1440px !important;
-  margin: 0 auto !important;
-  padding: 15px 5% !important;
-  height: 56px !important;
-  background: rgba(18,18,18,0.55) !important;
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
-  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4) !important;
-  border-radius: 0 0 16px 16px !important;
 }
 /* ==========================================
    3. 标题区域
@@ -3015,53 +3007,6 @@ body {
   border-radius: 12px !important;
   padding: 1px 6px !important;
 }
-@media (max-width: 991px) {
-  .site-nav {
-    padding-top: 50px !important;
-    padding-bottom: 5px !important;
-  }
-  .menu {
-    display: flex !important;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    justify-content: space-around !important;
-    align-items: center !important;
-    overflow-x: auto !important; /* 超宽时可横向滚动 */
-    -webkit-overflow-scrolling: touch !important;
-  }
-  .menu-item {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    min-width: 50px !important; /* 保证点击区域够大 */
-    margin: 0 2px !important;
-  }
-  .menu-item .fa,
-  .menu-item .fab,
-  .menu-item .fas {
-    font-size: 10px !important;
-    margin-bottom: 4px !important;
-  }
-  .menu-item .text {
-    font-size: 10px !important;
-    white-space: nowrap !important; /* 禁止文字折行 */
-    line-height: 1.2 !important;
-  }
-}
-.search-popup {
-  position: fixed !important;
-  top: 10% !important;
-  left: 20% !important;
-  width: 40% !important;
-  min-width: 280px !important;
-  max-height: 80% !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(0,255,200,0.25) !important;
-  background: rgba(15,20,30,0.85) !important;
-  box-shadow: 0 0 20px rgba(0,255,200,0.08), inset 0 0 20px rgba(0,0,0,0.8) !important;
-  z-index: 100000 !important;
-}
 .search-popup .search-header {
   padding: 8px !important;
   height: 52px !important;
@@ -3104,23 +3049,6 @@ body {
   color: rgba(0,255,200,0.3) !important;
 }
 /* 搜索遮罩层 */
-.local-search-pop-overlay {
-  background: rgba(0,0,0,0.3) !important;
-  z-index: 99999 !important;
-}
-.post-block {
-  position: fixed !important;
-  top: 15% !important;
-  left: 20% !important;
-  width: 40% !important;
-  min-width: 280px !important;
-  border: 1px solid rgba(0,255,200,0.25) !important;
-  border-radius: 10px !important;
-  padding: 25px 20px !important;
-  background: rgba(15,20,30,0.55) !important;
-  box-shadow: 0 0 20px rgba(0,255,200,0.08), inset 0 0 20px rgba(0,0,0,0.8) !important;
-  z-index: 99999 !important;
-}
 .post-block .post-title {
   font-size: 1.2em !important;
 }
@@ -3134,39 +3062,9 @@ body {
 .powered-by {
   display: none !important;
 }
-@media (max-width: 767px) {
-  .header-inner {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    z-index: 950 !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transform: translateY(-100%) !important;
-    transition: all 0.3s ease !important;
-    background: rgba(15,20,30,0.95) !important;
-    backdrop-filter: blur(16px) !important;
-  }
-  .sidebar-active .header-inner {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: translateY(0) !important;
-  }
-}
 /* --- 顶栏 --- */
 header.header {
   display: block !important;
-}
-.header-inner {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  padding: 5px 5px !important;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  height: 10px !important;
 }
 .site-brand-container {
   margin-right: 0 !important;
@@ -3202,9 +3100,13 @@ header.header {
   left: auto !important;
   width: 92% !important;
   min-width: auto !important;
-  margin: 3px auto !important;
+  border: 1px solid rgba(0,255,200,0.25) !important;
+  border-radius: 10px !important;
   padding: 21px !important;
+  background: rgba(15,20,30,0.55) !important;
+  box-shadow: 0 0 20px rgba(0,255,200,0.08), inset 0 0 20px rgba(0,0,0,0.8) !important;
   z-index: 1 !important;
+  margin: 3px auto !important;
 }
 .post-block .post-title {
   font-size: 1.1em !important;
@@ -3214,18 +3116,6 @@ header.header {
   line-height: 1.7 !important;
 }
 /* --- 搜索弹窗：全屏覆盖 --- */
-.search-popup {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  min-width: auto !important;
-  max-height: none !important;
-  border-radius: 10 !important;
-  border: none !important;
-  z-index: 99999 !important;
-}
 .search-popup .search-header {
   height: 40px !important;
 }
@@ -3273,14 +3163,6 @@ header.header {
   visibility: visible !important;
 }
 /* 搜索弹窗：缩小宽度 + 限制高度 + 居中 */
-.search-popup {
-  width: 90% !important;
-  max-width: 700px !important;
-  max-height: 40vh !important; /* 最高只占屏幕60% */
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
-}
 /* 搜索输入框区域收窄 */
 .search-popup .search-input-container {
   width: 100% !important;
@@ -3307,9 +3189,6 @@ header.header {
   font-size: 14px !important;
 }
 /* 文章卡片宽度加大 */
-.content-wrap {
-  max-width: 800px !important; /* 默认通常是700px，加大到800 */
-}
 /* 摘要字体与行距 */
 .post-body p {
   font-size: 15px !important;
@@ -3381,28 +3260,7 @@ header.header {
   animation: blink 1.5s ease-in-out infinite;
 }
 /* ========== 手机端强制暗色背景 ========== */
-@media screen and (max-width: 767px) {
-  body {
-    background: #1e1e2e !important;
-    color: #cdd6f4 !important;
-  }
-  .post-block,
-  .content-wrap {
-    background: #2a2a3c !important;
-  }
-  .header-inner {
-    background: #1e1e2e !important;
-  }
-  .footer {
-    background: #1e1e2e !important;
-    color: #999 !important;
-  }
-  .search-popup {
-    background: #2a2a3c !important;
-  }
-}
-PC端搜索框设置/,
-.search-popup {
+PC端搜索框设置/ .search-popup {
   width: 700px;
   max-width: 90vw;
 }
@@ -3429,15 +3287,6 @@ PC端搜索框设置/,
   justify-content: center !important;
 }
 /* 调整搜索弹窗主体的宽度和位置 */
-.search-popup {
-  margin: auto !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-  max-width: 600px !important; /* 可调整弹窗宽度 */
-}
 /* 调整搜索输入框区域的高度和内边距 */
 .search-input-container {
   padding: 12px 16px !important; /* 增大上下内边距，让输入区域更高 */
@@ -3458,12 +3307,6 @@ PC端搜索框设置/,
 }
 /* ===== 搜索弹窗统一深色美化 ===== */
 /* 1. 弹窗主体 */
-.search-popup {
-  background: #1a1a2e !important;
-  border: 1px solid rgba(0,255,136,0.2) !important;
-  box-shadow: 0 12px 10px rgba(0,0,0,0.5) !important;
-  border-radius: 12px !important;
-}
 /* 2. 顶部输入框区域：去掉默认的灰色背景 */
 .search-input-container {
   background: transparent !important; /* 关键：变透明，露出下方深色底 */
@@ -3499,8 +3342,23 @@ PC端搜索框设置/,
 }
 /* 调高搜索弹窗整体高度 */
 .search-popup {
-  height: 520px !important; /* 默认大约380px，按需加大 */
-  max-height: 70vh !important; /* 最大不超过屏幕70% */
+  position: fixed !important;
+  top: auto !important;
+  left: auto !important;
+  width: 90% !important;
+  min-width: auto !important;
+  max-height: 40vh !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(0,255,136,0.2) !important;
+  background: #1a1a2e !important;
+  box-shadow: 0 12px 10px rgba(0,0,0,0.5) !important;
+  z-index: 99999 !important;
+  height: 520px !important;
+  max-width: 600px !important;
+  transform: none !important;
+  margin: auto !important;
+  right: auto !important;
+  bottom: auto !important;
 }
 /* 搜索结果列表区域跟着撑满剩余空间 */
 .search-results-container {
@@ -3618,25 +3476,49 @@ ul.main-menu.menu {
   color: #00b368 !important;
   box-shadow: none !important;
 }
-@media (max-width: 640px) {
-  .res-card {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 12px 14px !important;
-  }
-  .res-actions {
-    width: 100% !important;
-  }
-  .res-actions .res-btn {
-    flex: 1 1 0 !important;
-    width: auto !important;
-    text-align: center !important;
-  }
-}
 /* ==========================================
    移动端紧凑布局（修正卡片上下的空白）
    ========================================== */
+/* ============================================================
+   二、平板与手机（≤991px）
+   ============================================================ */
+@media (max-width: 991px) {
+  .site-nav {
+    padding-top: 50px !important;
+    padding-bottom: 5px !important;
+  }
+  .menu {
+    display: flex !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-content: space-around !important;
+    align-items: center !important;
+    overflow-x: auto !important; /* 超宽时可横向滚动 */
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .menu-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    min-width: 50px !important; /* 保证点击区域够大 */
+    margin: 0 3px !important;
+  }
+  .menu-item .fa,
+  .menu-item .fab,
+  .menu-item .fas {
+    font-size: 10px !important;
+    margin-bottom: 4px !important;
+  }
+  .menu-item .text {
+    font-size: 10px !important;
+    white-space: nowrap !important; /* 禁止文字折行 */
+    line-height: 1.2 !important;
+  }
+}
+/* ============================================================
+   三、手机（≤767px）
+   ============================================================ */
 @media (max-width: 767px) {
   .site-nav {
     margin-top: 0 !important;
@@ -3662,6 +3544,45 @@ ul.main-menu.menu {
   }
   .main-inner {
     padding-bottom: 20px !important;
+  }
+}
+/* ============================================================
+   四、小屏补充（≤640px）
+   ============================================================ */
+@media (max-width: 640px) {
+  .res-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 14px !important;
+  }
+  .res-actions {
+    width: 100% !important;
+  }
+  .res-actions .res-btn {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    text-align: center !important;
+  }
+}
+/* ============================================================
+   screen and (max-width: 767px)
+   ============================================================ */
+@media screen and (max-width: 767px) {
+  body {
+    background: #1e1e2e !important;
+    color: #cdd6f4 !important;
+  }
+  .post-block,
+  .content-wrap {
+    background: #2a2a3c !important;
+  }
+  .footer {
+    background: #1e1e2e !important;
+    color: #999 !important;
+  }
+  .search-popup {
+    background: #2a2a3c !important;
   }
 }
 @keyframes spin {
