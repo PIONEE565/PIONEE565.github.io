@@ -729,7 +729,7 @@
   color: #00ff88;
 }
 
-/* 中等屏幕：归档降级到左栏下面，文章占右半 */
+/* 平板：归档落到左栏下面，文章占右半 */
 @media (max-width: 1199px) {
   .home-grid {
     grid-template-columns: 260px minmax(0, 1fr);
@@ -743,18 +743,97 @@
   }
 }
 
-/* 手机：全部单栏，顺序是 作者/标签/分类 → 归档 → 文章 */
+/* 手机：单栏，顺序 作者卡 → 文章 → 归档/资源 */
 @media (max-width: 991px) {
   .home-grid {
     grid-template-columns: 1fr;
     grid-template-areas:
       "left"
-      "right"
-      "posts";
+      "posts"
+      "right";
+    gap: 12px;
   }
 
-  .home-col-left {
+  .home-col-left,
+  .home-col-archive {
     position: static;
+  }
+}
+
+/* 手机：作者卡压成一行，标签/分类收起（走「菜单」里的入口） */
+@media (max-width: 767px) {
+  .home-widgets {
+    padding: 14px 16px !important;
+  }
+
+  .hw-author {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-areas:
+      "avatar name"
+      "avatar desc";
+    gap: 2px 14px;
+    align-items: center;
+    text-align: left;
+    padding-bottom: 0;
+  }
+
+  .hw-avatar {
+    grid-area: avatar;
+    width: 54px;
+    height: 54px;
+  }
+
+  .hw-name {
+    grid-area: name;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .hw-desc {
+    grid-area: desc;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .hw-section {
+    display: none;
+  }
+
+  /* 顶部导航：菜单按钮和菜单项并排，不再换行 */
+  .site-nav {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .site-nav .main-menu {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .site-nav .main-menu > li {
+    margin: 0 8px 0 0;
+  }
+
+  /* 手机上不要左侧汉堡和右侧搜索图标，标题居中 */
+  .site-nav-toggle,
+  .site-nav-right {
+    display: none !important;
+  }
+
+  .site-brand-container {
+    justify-content: center !important;
+    text-align: center !important;
   }
 }
 

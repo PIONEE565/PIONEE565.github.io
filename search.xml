@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>My New Post</title>
+    <url>/2026/08/26/My-New-Post/</url>
+    <content><![CDATA[<p>这是我的第一篇博客，这个博客从此开始用来做教程和上传作品集，偶尔上传一些资源</p>
+]]></content>
+  </entry>
+  <entry>
     <title>我的第一篇教程</title>
     <url>/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/</url>
     <content><![CDATA[<p>1</p>
@@ -8,11 +14,5 @@
       <categories>
         <category>教程</category>
       </categories>
-  </entry>
-  <entry>
-    <title>My New Post</title>
-    <url>/2026/08/26/My-New-Post/</url>
-    <content><![CDATA[<p>这是我的第一篇博客，这个博客从此开始用来做教程和上传作品集，偶尔上传一些资源</p>
-]]></content>
   </entry>
 </search>
