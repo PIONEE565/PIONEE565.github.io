@@ -192,7 +192,25 @@
         <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
       <span class="links-of-author-item">
-        <a href="https://github.com/PIONEE565" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;PIONEE565" rel="noopener me" target="_blank"><i class="github fa-fw"></i>GitHub</a>
+        <a href="https://github.com/PIONEE565" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;PIONEE565" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://space.bilibili.com/3546642590469094" title="bilibili → https:&#x2F;&#x2F;space.bilibili.com&#x2F;3546642590469094" rel="noopener me" target="_blank"><i class="fab fa-bilibili fa-fw"></i>bilibili</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.douyin.com/user/self" title="抖音 → https:&#x2F;&#x2F;www.douyin.com&#x2F;user&#x2F;self" rel="noopener me" target="_blank"><i class="fab fa-tiktok fa-fw"></i>抖音</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.kuaishou.com/profile/3xhst7q52kwqvfi" title="快手 → https:&#x2F;&#x2F;www.kuaishou.com&#x2F;profile&#x2F;3xhst7q52kwqvfi" rel="noopener me" target="_blank"><i class="fa fa-video fa-fw"></i>快手</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://channels.weixin.qq.com/platform" title="微信视频号 → https:&#x2F;&#x2F;channels.weixin.qq.com&#x2F;platform" rel="noopener me" target="_blank"><i class="fab fa-weixin fa-fw"></i>微信视频号</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://outlook.live.com/mail/" title="Outlook → https:&#x2F;&#x2F;outlook.live.com&#x2F;mail&#x2F;" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>Outlook</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://fishc.com.cn/space-uid-1596567.html" title="鱼C论坛 → https:&#x2F;&#x2F;fishc.com.cn&#x2F;space-uid-1596567.html" rel="noopener me" target="_blank"><i class="fa fa-comments fa-fw"></i>鱼C论坛</a>
       </span>
   </div>
 
@@ -201,33 +219,6 @@
     </div>
 
     
-    <div class="sidebar-inner sidebar-blogroll">
-      <div class="links-of-blogroll animated">
-        <div class="links-of-blogroll-title"><i class="link fa-fw"></i>
-          链接
-        </div>
-        <ul class="links-of-blogroll-list">
-            <li class="links-of-blogroll-item">
-              <a href="https://fishc.com.cn/space-uid-1596567.html" title="https:&#x2F;&#x2F;fishc.com.cn&#x2F;space-uid-1596567.html" rel="noopener" target="_blank">鱼C论坛</a>
-            </li>
-            <li class="links-of-blogroll-item">
-              <a href="https://channels.weixin.qq.com/platform" title="https:&#x2F;&#x2F;channels.weixin.qq.com&#x2F;platform" rel="noopener" target="_blank">微信视频号</a>
-            </li>
-            <li class="links-of-blogroll-item">
-              <a href="https://space.bilibili.com/3546642590469094?spm_id_from=333.1007.0.0" title="https:&#x2F;&#x2F;space.bilibili.com&#x2F;3546642590469094?spm_id_from&#x3D;333.1007.0.0" rel="noopener" target="_blank">bilibili</a>
-            </li>
-            <li class="links-of-blogroll-item">
-              <a href="https://www.kuaishou.com/profile/3xhst7q52kwqvfi?source=NewReco" title="https:&#x2F;&#x2F;www.kuaishou.com&#x2F;profile&#x2F;3xhst7q52kwqvfi?source&#x3D;NewReco" rel="noopener" target="_blank">快手</a>
-            </li>
-            <li class="links-of-blogroll-item">
-              <a href="https://www.douyin.com/user/self?from_tab_name=main" title="https:&#x2F;&#x2F;www.douyin.com&#x2F;user&#x2F;self?from_tab_name&#x3D;main" rel="noopener" target="_blank">抖音</a>
-            </li>
-            <li class="links-of-blogroll-item">
-              <a href="https://outlook.live.com/mail/" title="https:&#x2F;&#x2F;outlook.live.com&#x2F;mail&#x2F;" rel="noopener" target="_blank">outlook邮箱</a>
-            </li>
-        </ul>
-      </div>
-    </div>
   </aside>
 
 
@@ -692,6 +683,52 @@
   font-size: 12px;
   line-height: 1.6;
   opacity: 0.5;
+}
+
+/* ---------- 左侧栏：只保留社交平台 ---------- */
+.sidebar .site-author,
+.sidebar .site-state-wrap {
+  display: none !important;
+}
+
+.sidebar .links-of-author {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 4px 0 0 !important;
+  padding: 0 !important;
+}
+
+.sidebar .links-of-author-item {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.sidebar .links-of-author-item a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 9px 14px !important;
+  border: 1px solid rgba(0, 255, 200, 0.18) !important;
+  border-radius: 8px !important;
+  background: rgba(0, 255, 200, 0.05) !important;
+  text-decoration: none !important;
+  font-size: 13px !important;
+  transition: all 0.2s ease !important;
+}
+
+.sidebar .links-of-author-item a:hover {
+  border-color: rgba(0, 255, 200, 0.55) !important;
+  background: rgba(0, 255, 200, 0.12) !important;
+  color: #00ff88 !important;
+}
+
+.sidebar .links-of-author-item i {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  color: #00c97a;
 }
 
 /* 右栏顶部的归档卡片 */
