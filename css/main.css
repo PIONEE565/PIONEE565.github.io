@@ -1384,7 +1384,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #04ff20;
+  background: #4636ff;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -3632,6 +3632,36 @@ ul.main-menu.menu {
     flex: 1 1 0 !important;
     width: auto !important;
     text-align: center !important;
+  }
+}
+/* ==========================================
+   移动端紧凑布局（修正卡片上下的空白）
+   ========================================== */
+@media (max-width: 767px) {
+  .site-nav {
+    margin-top: 0 !important;
+    padding: 4px 0 6px !important;
+    height: auto !important;
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+  .menu {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .post-block {
+    box-sizing: border-box !important;
+    width: calc(100% - 20px) !important;
+    margin: 8px auto !important;
+  }
+  .comments,
+  #waline {
+    margin-top: 14px !important;
+  }
+  .main-inner {
+    padding-bottom: 20px !important;
   }
 }
 @keyframes spin {
