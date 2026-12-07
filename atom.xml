@@ -10,14 +10,12 @@
   <rights>All rights reserved 2026, 阅处</rights>
   <subtitle>个人博客</subtitle>
   <title>阅处</title>
-  <updated>2026-12-06T12:30:08.031Z</updated>
+  <updated>2026-12-07T03:50:37.225Z</updated>
   <entry>
     <author>
       <name>阅处</name>
     </author>
     <category term="教程" scheme="https://pionee.com.cn/categories/%E6%95%99%E7%A8%8B/"/>
-    <category term="hexo" scheme="https://pionee.com.cn/tags/hexo/"/>
-    <category term="博客" scheme="https://pionee.com.cn/tags/%E5%8D%9A%E5%AE%A2/"/>
     <content>
       <![CDATA[<p>1</p>]]>
     </content>
@@ -28,7 +26,7 @@
       <![CDATA[<p>1</p>]]>
     </summary>
     <title>我的第一篇教程</title>
-    <updated>2026-12-06T12:30:08.031Z</updated>
+    <updated>2026-12-07T03:50:37.225Z</updated>
   </entry>
   <entry>
     <author>
