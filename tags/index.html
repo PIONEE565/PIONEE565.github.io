@@ -609,6 +609,98 @@
   opacity: 0.5;
 }
 
+/* 首页文章卡片增强：分类色条 / 摘要限高 / 标签 / 阅读全文 */
+.home-col-right .post-block {
+  overflow: hidden !important;
+}
+
+.pc-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--c, #00ff88);
+}
+
+.pc-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.pc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.pc-tags a {
+  padding: 2px 9px;
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  border-radius: 999px;
+  background: rgba(0, 255, 136, 0.06);
+  color: #00d27f !important;
+  font-size: 11px;
+  line-height: 1.8;
+  text-decoration: none !important;
+}
+
+.pc-more {
+  display: inline-block;
+  margin-top: 12px;
+  color: #00d27f !important;
+  font-size: 13px;
+  text-decoration: none !important;
+}
+
+.pc-more:hover {
+  color: #00ff88 !important;
+}
+
+/* 左栏：一言 + 站点数据 */
+.hw-quote {
+  padding: 2px 0 4px;
+  font-size: 13px;
+  line-height: 1.8;
+  opacity: 0.82;
+}
+
+.hw-quote .from {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.5;
+  text-align: right;
+}
+
+.hw-stats {
+  display: flex;
+  gap: 10px;
+}
+
+.hw-stats div {
+  flex: 1;
+  padding: 8px 6px;
+  border: 1px dashed rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.hw-stats b {
+  display: block;
+  color: #00d27f;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.hw-stats span {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
 /* ---------- 左侧栏：只保留社交平台 ---------- */
 .sidebar .site-author,
 .sidebar .site-state-wrap {
@@ -998,6 +1090,18 @@
       <li><a href="/categories/%E6%95%99%E7%A8%8B/">教程</a><span class="count">1</span></li>
     </ul>
   </div>
+
+  <div class="hw-section">
+    <div class="hw-title"><i class="fa fa-quote-left fa-fw"></i>一言</div>
+    <div class="hw-quote" id="hw-quote">加载中…</div>
+  </div>
+
+  <div class="hw-section">
+    <div class="hw-stats">
+      <div><b>2</b><span>文章</span></div>
+      <div><b id="hw-days">-</b><span>天</span></div>
+    </div>
+  </div>
 </div>
 
 <div class="home-archive" id="home-archive" style="display:none">
@@ -1086,6 +1190,94 @@
 
     if (archive) {
       renderArchive();
+    }
+
+    enhanceCards();
+    loadQuote();
+    fillDays();
+
+    function enhanceCards() {
+      fetch('/posts-data.json', { cache: 'no-cache' })
+        .then(function (res) { return res.json(); })
+        .then(function (list) {
+          var map = {};
+          list.forEach(function (item) {
+            map[item.url.replace(/\/$/, '')] = item;
+          });
+
+          posts.forEach(function (card) {
+            var link = card.querySelector('.post-title a');
+            var href = link ? link.getAttribute('href') : '';
+            var info = map[(href || '').replace(/\/$/, '')] || {};
+
+            var cat = info.categories && info.categories[0] ? info.categories[0] : '';
+            var hue = cat ? (strHash(cat) % 300 + 20) : 160;
+            var bar = document.createElement('div');
+            bar.className = 'pc-bar';
+            bar.style.setProperty('--c', 'hsl(' + hue + ', 70%, 55%)');
+            card.appendChild(bar);
+
+            var body = card.querySelector('.post-body');
+            if (body) body.classList.add('pc-excerpt');
+
+            if (info.tags && info.tags.length) {
+              var tags = document.createElement('div');
+              tags.className = 'pc-tags';
+              info.tags.forEach(function (name) {
+                var a = document.createElement('a');
+                a.href = '/tags/' + encodeURIComponent(name) + '/';
+                a.textContent = name;
+                tags.appendChild(a);
+              });
+              card.appendChild(tags);
+            }
+
+            if (href) {
+              var more = document.createElement('a');
+              more.className = 'pc-more';
+              more.href = href;
+              more.textContent = '阅读全文 →';
+              card.appendChild(more);
+            }
+          });
+        })
+        .catch(function () {});
+    }
+
+    function strHash(str) {
+      var h = 0;
+      for (var i = 0; i < str.length; i++) {
+        h = (h * 31 + str.charCodeAt(i)) >>> 0;
+      }
+      return h;
+    }
+
+    function loadQuote() {
+      var el = document.getElementById('hw-quote');
+      if (!el) return;
+
+      fetch('https://v1.hitokoto.cn/?c=d&c=i&c=k&c=f')
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          el.textContent = data.hitokoto || '';
+          if (data.from) {
+            var span = document.createElement('span');
+            span.className = 'from';
+            span.textContent = '—— ' + data.from;
+            el.appendChild(span);
+          }
+        })
+        .catch(function () {
+          el.textContent = '一言加载失败';
+        });
+    }
+
+    function fillDays() {
+      var el = document.getElementById('hw-days');
+      if (!el) return;
+      var start = new Date('2026-08-25T00:00:00+08:00');
+      var days = Math.floor((Date.now() - start.getTime()) / 86400000);
+      el.textContent = days > 0 ? days : 1;
     }
 
     function escapeHtml(str) {
