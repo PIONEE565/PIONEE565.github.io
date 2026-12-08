@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, 阅处</rights>
   <subtitle>个人博客</subtitle>
   <title>阅处</title>
-  <updated>2026-12-08T08:56:49.453Z</updated>
+  <updated>2026-12-08T08:58:42.983Z</updated>
   <entry>
     <author>
       <name>阅处</name>
@@ -18,33 +18,34 @@
     <category term="教程" scheme="https://pionee.com.cn/categories/%E6%95%99%E7%A8%8B/"/>
     <category term="linux系统" scheme="https://pionee.com.cn/tags/linux%E7%B3%BB%E7%BB%9F/"/>
     <content>
-      <![CDATA[<pre><code>    玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置</code></pre>]]>
+      <![CDATA[<pre><code> 玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置</code></pre>]]>
     </content>
-    <id>https://pionee.com.cn/2026/12/06/2/</id>
-    <link href="https://pionee.com.cn/2026/12/06/2/"/>
+    <id>https://pionee.com.cn/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/</id>
+    <link href="https://pionee.com.cn/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/"/>
     <published>2026-12-06T12:30:00.000Z</published>
     <summary>
       <![CDATA[<pre><code>]]>
     </summary>
     <title>玩转linux系统</title>
-    <updated>2026-12-08T08:56:49.453Z</updated>
+    <updated>2026-12-08T08:58:42.983Z</updated>
   </entry>
   <entry>
     <author>
       <name>阅处</name>
     </author>
     <category term="教程" scheme="https://pionee.com.cn/categories/%E6%95%99%E7%A8%8B/"/>
+    <category term="教程" scheme="https://pionee.com.cn/tags/%E6%95%99%E7%A8%8B/"/>
     <content>
       <![CDATA[<p>1</p>]]>
     </content>
-    <id>https://pionee.com.cn/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/</id>
-    <link href="https://pionee.com.cn/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/"/>
+    <id>https://pionee.com.cn/2026/12/06/%E5%85%B3%E4%BA%8E%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E5%BB%BA%E7%9A%84/</id>
+    <link href="https://pionee.com.cn/2026/12/06/%E5%85%B3%E4%BA%8E%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E5%BB%BA%E7%9A%84/"/>
     <published>2026-12-06T12:30:00.000Z</published>
     <summary>
       <![CDATA[<p>1</p>]]>
     </summary>
-    <title>我的第一篇教程</title>
-    <updated>2026-12-07T03:50:37.225Z</updated>
+    <title>关于我的博客是怎么搭建的</title>
+    <updated>2026-12-08T09:01:43.477Z</updated>
   </entry>
   <entry>
     <author>
