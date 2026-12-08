@@ -934,39 +934,65 @@
   }
 }
 
-/* 桌面端：站点标题居中（抵消 _data/styles.styl 里的 margin-right: 700px 偏移） */
+/* 桌面端：标题靠左、导航靠右（一行） */
 @media (min-width: 768px) {
-  .header .site-brand-container {
+  .header {
     display: flex !important;
-    justify-content: center !important;
-    width: 100% !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    padding: 6px 48px !important;
+  }
+
+  .header .site-brand-container {
+    display: block !important;
+    flex: none !important;
+    width: auto !important;
     margin: 0 !important;
     padding: 0 !important;
+    text-align: left !important;
   }
 
   .header .site-meta {
     margin: 0 !important;
     padding-left: 0 !important;
-    text-align: center !important;
+    text-align: left !important;
   }
 
-  /* 右上角搜索图标会破坏居中，桌面端也隐藏（导航里已有「搜索」项） */
+  /* 去掉主题给 .brand 加的浅色底和 40px 内边距 */
+  .header .brand {
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .header .site-subtitle {
+    display: inline-block;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* 隐藏了右上角搜索图标后，把导航里的「搜索」项放出来 */
+  .header .menu-item.menu-item-search {
+    display: block !important;
+    transform: none !important;
+  }
+
+  /* 右上角搜索图标和标题重复，隐藏 */
   .header .site-nav-right {
     display: none !important;
   }
 
-  /* 导航那一排也居中：抵消 styles.styl 里的 margin-left: 58px / padding-left: 25px */
   .header .site-nav {
     display: flex !important;
     position: static !important;
     left: auto !important;
     right: auto !important;
-    width: 100% !important;
+    width: auto !important;
     height: auto !important;
     visibility: visible !important;
-    justify-content: center !important;
+    justify-content: flex-end !important;
     margin: 0 !important;
-    padding: 12px 0 6px !important;
+    padding: 0 !important;
   }
 
   .header .site-nav .main-menu {
@@ -977,13 +1003,13 @@
     right: auto !important;
     transform: none !important;
     flex-wrap: wrap !important;
-    justify-content: center !important;
+    justify-content: flex-end !important;
     margin: 0 !important;
     padding-left: 0 !important;
   }
 
   .header .site-nav .main-menu > li {
-    margin: 0 12px !important;
+    margin: 0 0 0 16px !important;
   }
 }
 
