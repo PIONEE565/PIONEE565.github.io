@@ -1373,6 +1373,16 @@
             bar.style.setProperty('--c', 'hsl(' + hue + ', 70%, 55%)');
             card.appendChild(bar);
 
+            if (info.sticky) {
+              var meta = card.querySelector('.post-meta');
+              if (meta) {
+                var pin = document.createElement('span');
+                pin.className = 'post-meta-item pc-pin';
+                pin.innerHTML = '<i class="fa fa-thumbtack"></i>置顶';
+                meta.insertBefore(pin, meta.firstChild);
+              }
+            }
+
             var body = card.querySelector('.post-body');
             if (body) body.classList.add('pc-excerpt');
 
@@ -2219,7 +2229,7 @@
   right: 90px;
   z-index: 4;
   box-sizing: border-box;
-  width: 260px;
+  width: 250px;
   max-height: calc(100vh - 520px);
   overflow-y: auto;
   padding: 16px 18px 10px;
@@ -2305,6 +2315,57 @@
     });
   })();
 </script>
+<style>
+/* 首页卡片的 meta 改成胶囊标签样式 */
+.home-grid .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.home-grid .post-meta-divider {
+  display: none !important;
+}
+
+.home-grid .post-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border: 1px solid rgba(0, 255, 136, 0.18);
+  border-radius: 999px;
+  background: rgba(0, 255, 136, 0.05);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.home-grid .post-meta-item-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.home-grid .post-meta-item-icon i {
+  color: #00c97a;
+  font-size: 11px;
+}
+
+.home-grid .post-meta-item-text {
+  opacity: 0.55;
+}
+
+/* 置顶徽章 */
+.home-grid .pc-pin {
+  border-color: rgba(0, 255, 136, 0.5);
+  background: rgba(0, 255, 136, 0.12);
+  color: #00ff88;
+}
+
+.home-grid .pc-pin i {
+  color: #00ff88;
+}
+</style>
 
 <canvas id="bgLines" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
 <script>

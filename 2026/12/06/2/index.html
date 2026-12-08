@@ -19,15 +19,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"pionee.com.cn","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":280,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":"utterances","storage":true,"lazyload":false,"nav":null,"activeClass":"utterances"},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"manual","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/config.js" defer></script>
 
-    <meta name="description" content="2">
+    <meta name="description" content="玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置">
 <meta property="og:type" content="article">
 <meta property="og:title" content="玩转linux系统">
 <meta property="og:url" content="https://pionee.com.cn/2026/12/06/2/index.html">
 <meta property="og:site_name" content="阅处">
-<meta property="og:description" content="2">
+<meta property="og:description" content="玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-06T12:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-08T07:23:13.814Z">
+<meta property="article:modified_time" content="2026-12-08T08:56:49.453Z">
 <meta property="article:author" content="阅处">
 <meta property="article:tag" content="linux系统">
 <meta name="twitter:card" content="summary">
@@ -278,7 +278,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-08 15:23:13" itemprop="dateModified" datetime="2026-12-08T15:23:13+08:00">2026-12-08</time>
+      <time title="修改时间：2026-12-08 16:56:49" itemprop="dateModified" datetime="2026-12-08T16:56:49+08:00">2026-12-08</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -297,7 +297,7 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>1</span>
+      <span>40</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -315,7 +315,8 @@
     
     
     <div class="post-body" itemprop="articleBody">
-<p>2</p>
+<pre><code>    玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置
+</code></pre>
 
     </div>
 
@@ -1507,6 +1508,16 @@
             bar.style.setProperty('--c', 'hsl(' + hue + ', 70%, 55%)');
             card.appendChild(bar);
 
+            if (info.sticky) {
+              var meta = card.querySelector('.post-meta');
+              if (meta) {
+                var pin = document.createElement('span');
+                pin.className = 'post-meta-item pc-pin';
+                pin.innerHTML = '<i class="fa fa-thumbtack"></i>置顶';
+                meta.insertBefore(pin, meta.firstChild);
+              }
+            }
+
             var body = card.querySelector('.post-body');
             if (body) body.classList.add('pc-excerpt');
 
@@ -2353,7 +2364,7 @@
   right: 90px;
   z-index: 4;
   box-sizing: border-box;
-  width: 260px;
+  width: 250px;
   max-height: calc(100vh - 520px);
   overflow-y: auto;
   padding: 16px 18px 10px;
@@ -2439,6 +2450,57 @@
     });
   })();
 </script>
+<style>
+/* 首页卡片的 meta 改成胶囊标签样式 */
+.home-grid .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.home-grid .post-meta-divider {
+  display: none !important;
+}
+
+.home-grid .post-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border: 1px solid rgba(0, 255, 136, 0.18);
+  border-radius: 999px;
+  background: rgba(0, 255, 136, 0.05);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.home-grid .post-meta-item-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.home-grid .post-meta-item-icon i {
+  color: #00c97a;
+  font-size: 11px;
+}
+
+.home-grid .post-meta-item-text {
+  opacity: 0.55;
+}
+
+/* 置顶徽章 */
+.home-grid .pc-pin {
+  border-color: rgba(0, 255, 136, 0.5);
+  background: rgba(0, 255, 136, 0.12);
+  color: #00ff88;
+}
+
+.home-grid .pc-pin i {
+  color: #00ff88;
+}
+</style>
 
 <canvas id="bgLines" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
 <script>
