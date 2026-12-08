@@ -691,6 +691,54 @@
   color: #00ff88;
 }
 
+/* 卡片标题可点击：标签 / 分类 / 归档 / 资源 */
+.hw-title a {
+  color: inherit;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+.hw-title a::after {
+  content: "›";
+  margin-left: 4px;
+  opacity: 0.45;
+  font-size: 13px;
+}
+
+.hw-title a:hover {
+  color: #00ff88;
+}
+
+/* 整张卡片可点：标题的伪元素铺满容器，卡内其他链接抬到上层 */
+.hw-section,
+.home-archive,
+.home-res {
+  position: relative;
+}
+
+.hw-title {
+  position: static;
+}
+
+.hw-title a {
+  position: static;
+}
+
+.hw-title a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hw-tags a,
+.hw-cats a,
+.arc-list a,
+.res-item {
+  position: relative;
+  z-index: 2;
+}
+
 .hw-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1169,14 +1217,28 @@
   }
 }
 
-/* 桌面端：标题靠左、导航靠右（一行） */
+/* 桌面端：标题靠左，导航 + 公告条包在右侧容器里 */
 @media (min-width: 768px) {
-  .header {
+  /* 必须用 header.header，才能压过 styles.styl 里的 header.header { display: block !important } */
+  header.header {
+    position: relative !important;
     display: flex !important;
     align-items: center !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
     gap: 24px !important;
-    padding: 6px 48px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 6px 110px 6px 48px !important;
+  }
+
+  .header-right {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 18px !important;
+    min-width: 0 !important;
   }
 
   .header .site-brand-container {
@@ -1202,7 +1264,7 @@
 
   .header .site-subtitle {
     display: inline-block;
-    margin-left: 4px;
+    margin-left: 10px;
     vertical-align: middle;
   }
 
@@ -1225,7 +1287,8 @@
     width: auto !important;
     height: auto !important;
     visibility: visible !important;
-    justify-content: flex-end !important;
+    flex: none !important;
+    justify-content: center !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -1238,13 +1301,77 @@
     right: auto !important;
     transform: none !important;
     flex-wrap: wrap !important;
-    justify-content: flex-end !important;
+    justify-content: center !important;
     margin: 0 !important;
     padding-left: 0 !important;
   }
 
   .header .site-nav .main-menu > li {
-    margin: 0 0 0 16px !important;
+    margin: 0 0 0 22px !important;
+  }
+
+  /* 公告条跟在「搜索」右边，不再绝对定位、也不可关闭 */
+  .header .header-notice {
+    position: static !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 46vw !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  /* 完整显示：长文案换行，不再省略号截断 */
+  .header .header-notice .hn-text {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word !important;
+    line-height: 1.5 !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .header .header-notice {
+    display: none !important;
+  }
+}
+
+/* 顶部公告条：跟在「搜索」右边，永久显示，内容自动轮换 */
+.header-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 520px;
+  margin: 0 20px;
+  padding: 6px 14px;
+  border: 1px solid rgba(0, 255, 136, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 255, 136, 0.06);
+  font-size: 13px;
+  line-height: 1.6;
+  color: inherit;
+}
+
+.header-notice i {
+  flex: none;
+  color: #00d27f;
+}
+
+.header-notice .hn-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 1;
+  transition: opacity 0.24s ease;
+}
+
+@media (max-width: 991px) {
+  .header-notice {
+    display: none !important;
   }
 }
 
@@ -1270,12 +1397,12 @@
   </div>
 
   <div class="hw-section">
-    <div class="hw-title"><i class="fa fa-tags fa-fw"></i>标签</div>
+    <div class="hw-title"><i class="fa fa-tags fa-fw"></i><a href="/tags/">标签</a></div>
     <div class="hw-empty">还没有标签，写文章时在 front matter 里加 <code>tags: [hexo]</code> 就会出现在这里。</div>
   </div>
 
   <div class="hw-section">
-    <div class="hw-title"><i class="fa fa-th fa-fw"></i>分类</div>
+    <div class="hw-title"><i class="fa fa-th fa-fw"></i><a href="/categories/">分类</a></div>
     <ul class="hw-cats">
       <li><a href="/categories/%E6%95%99%E7%A8%8B/">教程</a><span class="count">1</span></li>
     </ul>
@@ -1295,11 +1422,11 @@
 </div>
 
 <div class="home-archive" id="home-archive" style="display:none">
-  <div class="hw-title"><i class="fa fa-archive fa-fw"></i>归档</div>
+  <div class="hw-title"><i class="fa fa-archive fa-fw"></i><a href="/archives/">归档</a></div>
   <div id="arc-body"><div class="arc-tip">加载中…</div></div>
 </div>
 <div class="home-res" id="home-res" style="display:none">
-  <div class="hw-title"><i class="fa fa-download fa-fw"></i>资源</div>
+  <div class="hw-title"><i class="fa fa-download fa-fw"></i><a href="/resources/">资源</a></div>
   <ul class="res-list">
     <li>
       <a class="res-item" href="https://github.com/PIONEE565/PIONEE565.github.io/releases/download/v1.0.0/python.zip" target="_blank" rel="noopener">
@@ -1309,6 +1436,57 @@
     </li>
   </ul>
 </div>
+<div class="header-notice" id="header-notice"
+     data-cycle='["博客刚上线，正在陆续补教程和资源","资源页新上传了 python.zip，点右侧「资源」卡即可下载","想要什么内容，可以在文章下面留言告诉我","右上角搜索可以快速找文章","文明发言，不要说脏话，恶意攻击他人哦~"]'
+     data-interval="6000">
+  <i class="fa fa-bullhorn fa-fw"></i>
+  <span class="hn-text">博客刚上线，正在陆续补教程和资源</span>
+</div>
+
+<script>
+  (function () {
+    var notice = document.getElementById('header-notice');
+    if (!notice) return;
+
+    var header = document.querySelector('.header');
+    var nav = header && header.querySelector('.site-nav');
+
+    if (header) {
+      // 桌面端把「导航 + 公告」包进同一个容器，避免公告条溢出到屏幕外
+      if (nav && window.matchMedia('(min-width: 768px)').matches) {
+        var right = document.createElement('div');
+        right.className = 'header-right';
+        header.insertBefore(right, nav);
+        right.appendChild(nav);
+        right.appendChild(notice);
+      } else {
+        header.appendChild(notice);
+      }
+    }
+
+    var texts = [];
+    try {
+      texts = JSON.parse(notice.getAttribute('data-cycle') || '[]');
+    } catch (e) {}
+
+    if (!texts.length) return;
+
+    var span = notice.querySelector('.hn-text');
+    var interval = parseInt(notice.getAttribute('data-interval'), 10) || 6000;
+    var index = 0;
+
+    if (texts.length > 1 && span) {
+      setInterval(function () {
+        index = (index + 1) % texts.length;
+        span.style.opacity = '0';
+        setTimeout(function () {
+          span.textContent = texts[index];
+          span.style.opacity = '1';
+        }, 240);
+      }, interval);
+    }
+  })();
+</script>
 
 <script>
   (function () {
