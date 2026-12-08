@@ -17,7 +17,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"pionee.com.cn","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":280,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"utterances","storage":true,"lazyload":false,"nav":null,"activeClass":"utterances"},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"manual","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"pionee.com.cn","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":280,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":"utterances","storage":true,"lazyload":false,"nav":null,"activeClass":"utterances"},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"manual","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/config.js" defer></script>
 
     <meta name="description" content="下载 下载 python.zip · 2.3 MB    .res-dl{display:inline-block;padding:10px 18px;margin:4px 0;border-radius:8px;   border:1px solid #3ddc97;color:#3ddc97;text-decoration:none;transition:.2s;} .res-dl:hover">
 <meta property="og:type" content="website">
@@ -50,6 +50,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
 <script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/utils.js" defer></script><script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/sidebar.js" defer></script><script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -325,6 +326,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
@@ -1184,6 +1186,10 @@
       <div><b id="hw-days">-</b><span>天</span></div>
     </div>
   </div>
+
+  <button class="hw-random" id="hw-random" type="button">
+    <i class="fa fa-random fa-fw"></i>随便看看
+  </button>
 </div>
 
 <div class="home-archive" id="home-archive" style="display:none">
@@ -1563,6 +1569,443 @@
   })();
 </script>
 
+<style>
+/* 「随便看看」按钮 */
+.hw-random {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  border-radius: 8px;
+  background: rgba(0, 255, 136, 0.07);
+  color: #00d27f;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hw-random:hover {
+  border-color: rgba(0, 255, 136, 0.6);
+  background: rgba(0, 255, 136, 0.16);
+  color: #00ff88;
+}
+
+.hw-random:active {
+  transform: scale(0.985);
+}
+
+/* 鼠标点击涟漪 */
+.click-ripple {
+  position: fixed;
+  z-index: 9999;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1px solid rgba(0, 255, 136, 0.85);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.35), transparent 70%);
+  pointer-events: none;
+  animation: click-ripple 0.7s ease-out forwards;
+}
+
+@keyframes click-ripple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+/* 副标题打字机光标 */
+.site-subtitle.typing::after {
+  content: "|";
+  margin-left: 3px;
+  color: #00ff88;
+  animation: subtitle-blink 1s step-end infinite;
+}
+
+@keyframes subtitle-blink {
+  50% {
+    opacity: 0;
+  }
+}
+</style>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* 1. 鼠标点击涟漪 */
+    if (!reduce) {
+      document.addEventListener('pointerdown', function (e) {
+        var dot = document.createElement('span');
+        dot.className = 'click-ripple';
+        dot.style.left = e.clientX + 'px';
+        dot.style.top = e.clientY + 'px';
+        document.body.appendChild(dot);
+        setTimeout(function () {
+          if (dot.parentNode) dot.parentNode.removeChild(dot);
+        }, 720);
+      });
+    }
+
+    /* 2. 副标题打字机 */
+    var sub = document.querySelector('.site-subtitle');
+    if (sub && !reduce) {
+      var phrases = ['个人博客', '记录踩坑', '折腾 Hexo', '写点小工具'];
+      var p = 0;
+      var i = 0;
+      var deleting = false;
+
+      sub.classList.add('typing');
+
+      (function tick() {
+        var text = phrases[p];
+        sub.textContent = text.slice(0, i);
+
+        if (!deleting) {
+          if (i < text.length) {
+            i++;
+            setTimeout(tick, 150);
+          } else {
+            deleting = true;
+            setTimeout(tick, 1600);
+          }
+        } else {
+          if (i > 0) {
+            i--;
+            setTimeout(tick, 60);
+          } else {
+            deleting = false;
+            p = (p + 1) % phrases.length;
+            setTimeout(tick, 260);
+          }
+        }
+      })();
+    }
+
+    /* 3. 随便看看 */
+    var btn = document.getElementById('hw-random');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        fetch('/posts-data.json', { cache: 'no-cache' })
+          .then(function (res) { return res.json(); })
+          .then(function (list) {
+            if (!list || !list.length) {
+              window.location.href = '/archives/';
+              return;
+            }
+            var item = list[Math.floor(Math.random() * list.length)];
+            window.location.href = item.url;
+          })
+          .catch(function () {
+            window.location.href = '/archives/';
+          });
+      });
+    }
+  })();
+</script>
+
+<script>
+  (function () {
+    if (window.matchMedia('(max-width: 991px)').matches) return;
+
+    setTimeout(function () {
+      var s = document.createElement('script');
+      s.src = 'https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/autoload.js';
+      s.async = true;
+      s.onerror = function () {
+        console.warn('[live2d] 脚本加载失败，可能是 CDN 在当前网络不可达');
+      };
+      document.body.appendChild(s);
+    }, 2500);
+  })();
+</script>
+<style>
+/* 文章页左侧目录 */
+.post-side-toc {
+  position: fixed;
+  top: 130px;
+  left: 28px;
+  z-index: 5;
+  width: 210px;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding-left: 12px;
+  border-left: 1px solid rgba(0, 255, 136, 0.18);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.post-side-toc::-webkit-scrollbar {
+  width: 3px;
+}
+
+.post-side-toc::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.25);
+  border-radius: 3px;
+}
+
+.post-side-toc .pst-title {
+  margin-bottom: 10px;
+  color: #00d27f;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.post-side-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-side-toc li {
+  margin: 0 0 2px;
+}
+
+.post-side-toc li.lv3 {
+  padding-left: 12px;
+}
+
+.post-side-toc a {
+  display: block;
+  padding: 3px 0;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.55;
+  transition: all 0.18s ease;
+}
+
+.post-side-toc a:hover {
+  opacity: 1;
+  color: #00ff88;
+}
+
+.post-side-toc a.active {
+  color: #00ff88;
+  opacity: 1;
+  box-shadow: -13px 0 0 -12px #00ff88;
+}
+
+/* 文章页右侧操作条 */
+.post-side-actions {
+  position: fixed;
+  top: 50%;
+  right: 26px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(-50%);
+}
+
+.psa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(0, 255, 136, 0.28);
+  border-radius: 50%;
+  background: rgba(15, 20, 30, 0.72);
+  color: #9fb4ad;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.psa-btn:hover {
+  border-color: rgba(0, 255, 136, 0.65);
+  color: #00ff88;
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.18);
+}
+
+.psa-btn.liked {
+  border-color: #00ff88;
+  color: #00ff88;
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.25);
+}
+
+.psa-btn .count {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.psa-toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  z-index: 9999;
+  padding: 8px 16px;
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  border-radius: 999px;
+  background: rgba(15, 20, 30, 0.92);
+  color: #00ff88;
+  font-size: 13px;
+  transform: translateX(-50%);
+  animation: psa-toast 0.24s ease;
+}
+
+@keyframes psa-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 1199px) {
+  .post-side-toc,
+  .post-side-actions {
+    display: none !important;
+  }
+}
+</style>
+
+<script>
+  (function () {
+    if (!document.querySelector('.post-block') || document.querySelector('.home-grid')) return;
+
+    var body = document.querySelector('.post-body');
+    if (!body) return;
+
+    /* ---------- 左侧目录 ---------- */
+    var heads = body.querySelectorAll('h2, h3');
+
+    if (heads.length >= 2) {
+      var nav = document.createElement('nav');
+      nav.className = 'post-side-toc';
+
+      var title = document.createElement('div');
+      title.className = 'pst-title';
+      title.textContent = '目录';
+      nav.appendChild(title);
+
+      var ul = document.createElement('ul');
+      var map = {};
+
+      Array.prototype.forEach.call(heads, function (h) {
+        if (!h.id) return;
+
+        var li = document.createElement('li');
+        li.className = h.tagName === 'H3' ? 'lv3' : 'lv2';
+
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        li.appendChild(a);
+        ul.appendChild(li);
+
+        map[h.id] = a;
+      });
+
+      nav.appendChild(ul);
+      document.body.appendChild(nav);
+
+      var links = nav.querySelectorAll('a');
+
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            Array.prototype.forEach.call(links, function (a) { a.classList.remove('active'); });
+            var current = map[entry.target.id];
+            if (current) current.classList.add('active');
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+
+        Array.prototype.forEach.call(heads, function (h) { obs.observe(h); });
+      }
+    }
+
+    /* ---------- 右侧操作条 ---------- */
+    var bar = document.createElement('div');
+    bar.className = 'post-side-actions';
+
+    var likeKey = 'like:' + window.location.pathname;
+    var likeCount = 0;
+    var liked = false;
+
+    try {
+      likeCount = parseInt(localStorage.getItem(likeKey) || '0', 10) || 0;
+      liked = localStorage.getItem(likeKey + ':liked') === '1';
+    } catch (e) {}
+
+    var likeBtn = document.createElement('button');
+    likeBtn.type = 'button';
+    likeBtn.className = 'psa-btn' + (liked ? ' liked' : '');
+    likeBtn.innerHTML = '<i class="fa fa-heart"></i><span class="count">' + (likeCount || '') + '</span>';
+    likeBtn.title = '点赞';
+
+    likeBtn.addEventListener('click', function () {
+      liked = !liked;
+      likeCount = Math.max(0, likeCount + (liked ? 1 : -1));
+      likeBtn.classList.toggle('liked', liked);
+      likeBtn.querySelector('.count').textContent = likeCount || '';
+      try {
+        localStorage.setItem(likeKey, String(likeCount));
+        localStorage.setItem(likeKey + ':liked', liked ? '1' : '0');
+      } catch (e) {}
+    });
+
+    var shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.className = 'psa-btn';
+    shareBtn.innerHTML = '<i class="fa fa-link"></i>';
+    shareBtn.title = '复制链接';
+
+    shareBtn.addEventListener('click', function () {
+      var url = window.location.href;
+
+      function toast() {
+        var tip = document.createElement('div');
+        tip.className = 'psa-toast';
+        tip.textContent = '链接已复制';
+        document.body.appendChild(tip);
+        setTimeout(function () { tip.remove(); }, 1400);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(toast, function () { window.prompt('复制这个链接：', url); });
+      } else {
+        window.prompt('复制这个链接：', url);
+      }
+    });
+
+    var topBtn = document.createElement('button');
+    topBtn.type = 'button';
+    topBtn.className = 'psa-btn';
+    topBtn.innerHTML = '<i class="fa fa-arrow-up"></i>';
+    topBtn.title = '回到顶部';
+
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    bar.appendChild(likeBtn);
+    bar.appendChild(shareBtn);
+    bar.appendChild(topBtn);
+    document.body.appendChild(bar);
+  })();
+</script>
 
 <canvas id="bgLines" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
 <script>
