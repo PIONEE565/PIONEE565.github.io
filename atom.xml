@@ -10,7 +10,24 @@
   <rights>All rights reserved 2026, 阅处</rights>
   <subtitle>个人博客</subtitle>
   <title>阅处</title>
-  <updated>2026-12-07T03:50:37.225Z</updated>
+  <updated>2026-12-08T07:18:46.900Z</updated>
+  <entry>
+    <author>
+      <name>阅处</name>
+    </author>
+    <category term="教程" scheme="https://pionee.com.cn/categories/%E6%95%99%E7%A8%8B/"/>
+    <content>
+      <![CDATA[<p>2</p>]]>
+    </content>
+    <id>https://pionee.com.cn/2026/12/06/2/</id>
+    <link href="https://pionee.com.cn/2026/12/06/2/"/>
+    <published>2026-12-06T12:30:00.000Z</published>
+    <summary>
+      <![CDATA[<p>2</p>]]>
+    </summary>
+    <title>玩转linux系统</title>
+    <updated>2026-12-08T07:18:46.900Z</updated>
+  </entry>
   <entry>
     <author>
       <name>阅处</name>
