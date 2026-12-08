@@ -1995,6 +1995,66 @@
     document.body.appendChild(bar);
   })();
 </script>
+<style>
+/* Live2D 看板娘：从左下角搬到右下角 */
+#live2dcanvas {
+  left: auto !important;
+  right: 6px !important;
+}
+
+#waifu {
+  left: auto !important;
+  right: 0 !important;
+}
+
+#waifu-tips {
+  left: auto !important;
+  right: 20px !important;
+}
+
+#waifu-tool {
+  left: auto !important;
+  right: 20px !important;
+}
+
+/* 右侧已经有操作条时，避免和看板娘挤在一起 */
+@media (min-width: 1200px) {
+  #waifu-tool {
+    right: 76px !important;
+  }
+}
+</style>
+<script>
+  (function () {
+    if (window.matchMedia('(max-width: 991px)').matches) return;
+
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+
+      var canvas = document.getElementById('live2dcanvas');
+      var waifu = document.getElementById('waifu');
+
+      if (!canvas && !waifu) {
+        if (tries > 60) clearInterval(timer);
+        return;
+      }
+
+      [canvas, waifu].forEach(function (el) {
+        if (!el) return;
+        el.style.setProperty('left', 'auto', 'important');
+        el.style.setProperty('right', '0px', 'important');
+      });
+
+      ['waifu-tips', 'waifu-tool'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.style.setProperty('left', 'auto', 'important');
+        el.style.setProperty('right', '20px', 'important');
+      });
+    }, 400);
+  })();
+</script>
 
 <canvas id="bgLines" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
 <script>
