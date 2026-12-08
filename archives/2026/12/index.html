@@ -184,6 +184,10 @@
         <span class="site-state-item-count">1</span>
         <span class="site-state-item-name">分类</span>
       </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
   </nav>
 </div>
   <div class="links-of-author animated">
@@ -251,8 +255,8 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/2026/12/06/2/" itemprop="url">
-            <span itemprop="name">玩转linux系统</span>
+          <a class="post-title-link" href="/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/" itemprop="url">
+            <span itemprop="name">我的第一篇教程</span>
           </a>
       </div>
 
@@ -271,8 +275,8 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/" itemprop="url">
-            <span itemprop="name">我的第一篇教程</span>
+          <a class="post-title-link" href="/2026/12/06/2/" itemprop="url">
+            <span itemprop="name">玩转linux系统</span>
           </a>
       </div>
 
@@ -1174,13 +1178,15 @@
 
   <div class="hw-section">
     <div class="hw-title"><i class="fa fa-tags fa-fw"></i><a href="/tags/">标签</a></div>
-    <div class="hw-empty">还没有标签，写文章时在 front matter 里加 <code>tags: [hexo]</code> 就会出现在这里。</div>
+    <div class="hw-tags">
+      <a class="hw-tag" href="/tags/linux系统/" style="--h: 40">linux系统<span>1</span></a>
+    </div>
   </div>
 
   <div class="hw-section">
     <div class="hw-title"><i class="fa fa-th fa-fw"></i><a href="/categories/">分类</a></div>
     <ul class="hw-cats">
-      <li><a href="/categories/%E6%95%99%E7%A8%8B/">教程</a><span class="count">2</span></li>
+      <li><a href="/categories/教程/">教程</a><span class="count">2</span></li>
     </ul>
   </div>
 
@@ -2201,6 +2207,100 @@
       var days = Math.floor((Date.now() - start.getTime()) / 86400000);
       daysEl.textContent = days > 0 ? days : 1;
     }
+  })();
+</script>
+<style>
+/* 关于页：时间线抽到右侧悬浮 */
+.about-side-timeline {
+  position: fixed;
+  top: 110px;
+  right: 90px;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 260px;
+  max-height: calc(100vh - 520px);
+  overflow-y: auto;
+  padding: 16px 18px 10px;
+  border: 1px solid rgba(0, 255, 200, 0.22);
+  border-radius: 10px;
+  background: rgba(15, 20, 30, 0.55);
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.06), inset 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+.about-side-timeline::-webkit-scrollbar {
+  width: 3px;
+}
+
+.about-side-timeline::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.25);
+  border-radius: 3px;
+}
+
+.about-side-timeline h2 {
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+}
+
+.about-side-timeline h2 a {
+  display: none !important;
+}
+
+.about-side-timeline .about-timeline {
+  margin: 0 !important;
+}
+
+.about-side-timeline .tl-text {
+  font-size: 12.5px !important;
+  line-height: 1.65 !important;
+}
+
+.about-side-timeline .tl-item {
+  padding-bottom: 14px !important;
+}
+</style>
+
+<script>
+  (function () {
+    if (!window.matchMedia('(min-width: 1500px)').matches) return;
+    if (document.location.pathname.indexOf('/about/') !== 0) return;
+
+    var postBody = document.querySelector('.post-body');
+    if (!postBody) return;
+
+    var target = null;
+    Array.prototype.forEach.call(postBody.querySelectorAll('h2'), function (h) {
+      if (h.textContent.trim() === '时间线') target = h;
+    });
+    if (!target) return;
+
+    var nodes = [];
+    var node = target;
+
+    while (node) {
+      if (node !== target && node.tagName === 'H2') break;
+      nodes.push(node);
+      node = node.nextElementSibling;
+    }
+
+    var aside = document.createElement('aside');
+    aside.className = 'about-side-timeline';
+
+    nodes.forEach(function (n) {
+      aside.appendChild(n);
+    });
+
+    document.body.appendChild(aside);
+
+    /* 目录里那一条已经没意义了，删掉 */
+    Array.prototype.forEach.call(document.querySelectorAll('.post-side-toc a'), function (a) {
+      if (a.getAttribute('href') === '#' + target.id) {
+        var li = a.closest('li');
+        if (li) li.parentNode.removeChild(li);
+      }
+    });
   })();
 </script>
 

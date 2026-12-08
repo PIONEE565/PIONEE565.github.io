@@ -4,11 +4,11 @@
   
     
     <entry>
-      <title>玩转linux系统</title>
-      <link href="/2026/12/06/2/"/>
-      <url>/2026/12/06/2/</url>
+      <title>我的第一篇教程</title>
+      <link href="/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/"/>
+      <url>/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/</url>
       
-        <content type="html"><![CDATA[<p>2</p>]]></content>
+        <content type="html"><![CDATA[<p>1</p>]]></content>
       
       
       <categories>
@@ -23,11 +23,11 @@
     
     
     <entry>
-      <title>我的第一篇教程</title>
-      <link href="/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/"/>
-      <url>/2026/12/06/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%95%99%E7%A8%8B/</url>
+      <title>玩转linux系统</title>
+      <link href="/2026/12/06/2/"/>
+      <url>/2026/12/06/2/</url>
       
-        <content type="html"><![CDATA[<p>1</p>]]></content>
+        <content type="html"><![CDATA[<p>2</p>]]></content>
       
       
       <categories>
@@ -36,6 +36,12 @@
           
       </categories>
       
+      
+        <tags>
+            
+            <tag> linux系统 </tag>
+            
+        </tags>
       
     </entry>
     
