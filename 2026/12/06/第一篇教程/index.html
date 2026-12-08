@@ -952,18 +952,23 @@
     display: none;
   }
 
-  /* 顶部导航：菜单按钮和菜单项并排，不再换行 */
+  /* 顶部导航：菜单项和「菜单」按钮并排，整排居中，不再换行 */
   .site-nav {
     display: flex !important;
     align-items: center;
+    justify-content: center !important;
     gap: 8px;
   }
 
   .site-nav .main-menu {
     display: flex !important;
-    flex: 1 1 auto;
+    position: static !important;
+    top: auto !important;
+    transform: none !important;
+    flex: 0 1 auto;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     min-width: 0;
     margin: 0;
   }
@@ -981,6 +986,59 @@
   .site-brand-container {
     justify-content: center !important;
     text-align: center !important;
+  }
+}
+
+/* 桌面端：站点标题居中（抵消 _data/styles.styl 里的 margin-right: 700px 偏移） */
+@media (min-width: 768px) {
+  .header .site-brand-container {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .header .site-meta {
+    margin: 0 !important;
+    padding-left: 0 !important;
+    text-align: center !important;
+  }
+
+  /* 右上角搜索图标会破坏居中，桌面端也隐藏（导航里已有「搜索」项） */
+  .header .site-nav-right {
+    display: none !important;
+  }
+
+  /* 导航那一排也居中：抵消 styles.styl 里的 margin-left: 58px / padding-left: 25px */
+  .header .site-nav {
+    display: flex !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    visibility: visible !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 12px 0 6px !important;
+  }
+
+  .header .site-nav .main-menu {
+    display: flex !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .header .site-nav .main-menu > li {
+    margin: 0 12px !important;
   }
 }
 
