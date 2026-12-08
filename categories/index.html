@@ -19,15 +19,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"pionee.com.cn","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":280,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":"utterances","storage":true,"lazyload":false,"nav":null,"activeClass":"utterances"},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"manual","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="https://unpkg.com/hexo-theme-next@8.29.0/source/js/config.js" defer></script>
 
-    <meta name="description" content="这是分类，用来分类文章">
+    <meta name="description" content="按照分类整理的文章。每张卡片列出最近几篇，点卡片标题进分类详情。    加载中…    .cat-page {   display: grid;   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));   gap: 14px;   margin: 18px 0 6px; }  .cat-tip {   padding: 10p">
 <meta property="og:type" content="website">
 <meta property="og:title" content="分类">
 <meta property="og:url" content="https://pionee.com.cn/categories/index.html">
 <meta property="og:site_name" content="阅处">
-<meta property="og:description" content="这是分类，用来分类文章">
+<meta property="og:description" content="按照分类整理的文章。每张卡片列出最近几篇，点卡片标题进分类详情。    加载中…    .cat-page {   display: grid;   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));   gap: 14px;   margin: 18px 0 6px; }  .cat-tip {   padding: 10p">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-08-26T08:13:43.000Z">
-<meta property="article:modified_time" content="2026-08-26T08:38:07.761Z">
+<meta property="article:modified_time" content="2026-12-08T07:02:13.309Z">
 <meta property="article:author" content="阅处">
 <meta name="twitter:card" content="summary">
 
@@ -35,7 +35,7 @@
 <link rel="canonical" href="https://pionee.com.cn/categories/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":true,"permalink":"https://pionee.com.cn/categories/index.html","path":"categories/index.html","title":"分类"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":"","permalink":"https://pionee.com.cn/categories/index.html","path":"categories/index.html","title":"分类"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
 <title>分类 | 阅处
@@ -246,7 +246,196 @@
       
       
       <div class="post-body">
-          <p>这是分类，用来分类文章</p>
+          <p>按照分类整理的文章。每张卡片列出最近几篇，点卡片标题进分类详情。</p>
+<div class="cat-page" id="cat-page">
+  <div class="cat-tip">加载中…</div>
+</div>
+
+<style>
+.cat-page {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+
+.cat-tip {
+  padding: 10px 0;
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  border: 1px solid rgba(0, 255, 200, 0.22);
+  border-radius: 10px;
+  background: rgba(15, 20, 30, 0.55);
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.06), inset 0 0 20px rgba(0, 0, 0, 0.7);
+  transition: all 0.2s ease;
+}
+
+.cat-card:hover {
+  border-color: rgba(0, 255, 200, 0.55);
+  transform: translateY(-2px);
+}
+
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.cat-head i {
+  color: #00ff88;
+  font-size: 14px;
+}
+
+.cat-name {
+  flex: 1;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cat-count {
+  flex: none;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: rgba(0, 255, 136, 0.14);
+  color: #00c97a;
+  font-size: 11px;
+}
+
+.cat-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.16);
+  font-size: 13px;
+}
+
+.cat-list li:last-child {
+  border-bottom: none;
+}
+
+.cat-list .cat-date {
+  flex: none;
+  width: 44px;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-list a {
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cat-list a:hover {
+  color: #00ff88;
+}
+
+.cat-more {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #00d27f !important;
+  text-decoration: none !important;
+}
+
+.cat-more:hover {
+  color: #00ff88 !important;
+}
+</style>
+
+<script>
+  (function () {
+    var box = document.getElementById('cat-page');
+    if (!box) return;
+
+    fetch('/categories-data.json', { cache: 'no-cache' })
+      .then(function (res) { return res.json(); })
+      .then(function (list) {
+        if (!list || !list.length) {
+          box.innerHTML = '<div class="cat-tip">还没有分类，写文章时在 front matter 里加 categories 就会出现在这里。</div>';
+          return;
+        }
+
+        box.innerHTML = '';
+
+        list.forEach(function (cat) {
+          var card = document.createElement('div');
+          card.className = 'cat-card';
+
+          var head = document.createElement('a');
+          head.className = 'cat-head';
+          head.href = cat.path;
+          head.innerHTML = '<i class="fa fa-folder-open fa-fw"></i>';
+
+          var name = document.createElement('span');
+          name.className = 'cat-name';
+          name.textContent = cat.name;
+
+          var count = document.createElement('span');
+          count.className = 'cat-count';
+          count.textContent = cat.count;
+
+          head.appendChild(name);
+          head.appendChild(count);
+          card.appendChild(head);
+
+          var ul = document.createElement('ul');
+          ul.className = 'cat-list';
+
+          cat.posts.forEach(function (post) {
+            var li = document.createElement('li');
+
+            var date = document.createElement('span');
+            date.className = 'cat-date';
+            date.textContent = post.date.slice(5);
+
+            var a = document.createElement('a');
+            a.href = post.url;
+            a.textContent = post.title;
+
+            li.appendChild(date);
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+
+          card.appendChild(ul);
+
+          if (cat.count > cat.posts.length) {
+            var more = document.createElement('a');
+            more.className = 'cat-more';
+            more.href = cat.path;
+            more.textContent = '查看全部 ' + cat.count + ' 篇 →';
+            card.appendChild(more);
+          }
+
+          box.appendChild(card);
+        });
+      })
+      .catch(function () {
+        box.innerHTML = '<div class="cat-tip">分类数据加载失败。</div>';
+      });
+  })();
+</script>
 
       </div>
       
@@ -258,7 +447,6 @@
     
 
 
-    <div class="comments utterances-container"></div>
 </div>
   </main>
 
@@ -2045,6 +2233,134 @@
         el.style.setProperty('right', '20px', 'important');
       });
     }, 400);
+  })();
+</script>
+<style>
+/* 非首页的左侧作者卡 */
+.page-author {
+  position: fixed;
+  top: 130px;
+  left: 28px;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 210px;
+  padding: 18px 16px 16px;
+  border: 1px solid rgba(0, 255, 200, 0.22);
+  border-radius: 10px;
+  background: rgba(15, 20, 30, 0.55);
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.06), inset 0 0 20px rgba(0, 0, 0, 0.7);
+  font-size: 13px;
+  text-align: center;
+}
+
+.page-author .pa-avatar {
+  width: 84px;
+  height: 84px;
+  border: 2px solid rgba(0, 255, 136, 0.45);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 18px rgba(0, 255, 136, 0.16);
+}
+
+.page-author .pa-name {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.page-author .pa-desc {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.6;
+}
+
+.page-author .pa-stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(128, 128, 128, 0.22);
+}
+
+.page-author .pa-stats div {
+  flex: 1;
+}
+
+.page-author .pa-stats b {
+  display: block;
+  color: #00d27f;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.page-author .pa-stats span {
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+.page-author .pa-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.page-author .pa-links a {
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 255, 136, 0.28);
+  border-radius: 999px;
+  color: #00d27f !important;
+  font-size: 12px;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+}
+
+.page-author .pa-links a:hover {
+  border-color: rgba(0, 255, 136, 0.6);
+  background: rgba(0, 255, 136, 0.12);
+  color: #00ff88 !important;
+}
+</style>
+
+<aside class="page-author" id="page-author" style="display:none">
+  <img class="pa-avatar" src="/images/actvy.jpg" alt="阅处">
+  <div class="pa-name">阅处</div>
+  <div class="pa-desc">欢迎来到阅处的个人博客</div>
+  <div class="pa-stats">
+    <div><b>2</b><span>文章</span></div>
+    <div><b id="pa-days">-</b><span>天</span></div>
+  </div>
+  <div class="pa-links">
+    <a href="https://github.com/PIONEE565" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://space.bilibili.com/3546642590469094" target="_blank" rel="noopener"><i class="fab fa-bilibili"></i> bilibili</a>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    var card = document.getElementById('page-author');
+    if (!card) return;
+
+    var isHome = !!document.querySelector('.home-grid');
+    var hasToc = !!document.querySelector('.post-side-toc');
+    var narrow = window.matchMedia('(max-width: 1199px)').matches;
+
+    /* 首页已有左栏、文章页已有目录、窄屏没空间 —— 这几种情况都不显示 */
+    if (isHome || hasToc || narrow) {
+      card.parentNode.removeChild(card);
+      return;
+    }
+
+    card.style.display = '';
+
+    var daysEl = document.getElementById('pa-days');
+    if (daysEl) {
+      var start = new Date('2026-08-25T00:00:00+08:00');
+      var days = Math.floor((Date.now() - start.getTime()) / 86400000);
+      daysEl.textContent = days > 0 ? days : 1;
+    }
   })();
 </script>
 

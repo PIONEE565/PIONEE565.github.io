@@ -2190,6 +2190,134 @@
     }, 400);
   })();
 </script>
+<style>
+/* 非首页的左侧作者卡 */
+.page-author {
+  position: fixed;
+  top: 130px;
+  left: 28px;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 210px;
+  padding: 18px 16px 16px;
+  border: 1px solid rgba(0, 255, 200, 0.22);
+  border-radius: 10px;
+  background: rgba(15, 20, 30, 0.55);
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.06), inset 0 0 20px rgba(0, 0, 0, 0.7);
+  font-size: 13px;
+  text-align: center;
+}
+
+.page-author .pa-avatar {
+  width: 84px;
+  height: 84px;
+  border: 2px solid rgba(0, 255, 136, 0.45);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 18px rgba(0, 255, 136, 0.16);
+}
+
+.page-author .pa-name {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.page-author .pa-desc {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.6;
+}
+
+.page-author .pa-stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(128, 128, 128, 0.22);
+}
+
+.page-author .pa-stats div {
+  flex: 1;
+}
+
+.page-author .pa-stats b {
+  display: block;
+  color: #00d27f;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.page-author .pa-stats span {
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+.page-author .pa-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.page-author .pa-links a {
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 255, 136, 0.28);
+  border-radius: 999px;
+  color: #00d27f !important;
+  font-size: 12px;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+}
+
+.page-author .pa-links a:hover {
+  border-color: rgba(0, 255, 136, 0.6);
+  background: rgba(0, 255, 136, 0.12);
+  color: #00ff88 !important;
+}
+</style>
+
+<aside class="page-author" id="page-author" style="display:none">
+  <img class="pa-avatar" src="/images/actvy.jpg" alt="阅处">
+  <div class="pa-name">阅处</div>
+  <div class="pa-desc">欢迎来到阅处的个人博客</div>
+  <div class="pa-stats">
+    <div><b>2</b><span>文章</span></div>
+    <div><b id="pa-days">-</b><span>天</span></div>
+  </div>
+  <div class="pa-links">
+    <a href="https://github.com/PIONEE565" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://space.bilibili.com/3546642590469094" target="_blank" rel="noopener"><i class="fab fa-bilibili"></i> bilibili</a>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    var card = document.getElementById('page-author');
+    if (!card) return;
+
+    var isHome = !!document.querySelector('.home-grid');
+    var hasToc = !!document.querySelector('.post-side-toc');
+    var narrow = window.matchMedia('(max-width: 1199px)').matches;
+
+    /* 首页已有左栏、文章页已有目录、窄屏没空间 —— 这几种情况都不显示 */
+    if (isHome || hasToc || narrow) {
+      card.parentNode.removeChild(card);
+      return;
+    }
+
+    card.style.display = '';
+
+    var daysEl = document.getElementById('pa-days');
+    if (daysEl) {
+      var start = new Date('2026-08-25T00:00:00+08:00');
+      var days = Math.floor((Date.now() - start.getTime()) / 86400000);
+      daysEl.textContent = days > 0 ? days : 1;
+    }
+  })();
+</script>
 
 <canvas id="bgLines" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
 <script>
