@@ -2,23 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pionee.com.cn/</loc>
-    <lastmod>2026-12-08T09:01:43.477Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pionee.com.cn/2026/12/06/关于我的博客是怎么搭建的/</loc>
-    <lastmod>2026-12-08T09:01:43.477Z</lastmod>
+    <lastmod>2026-12-08T08:58:42.983Z</lastmod>
   </url>
   <url>
     <loc>https://pionee.com.cn/2026/12/06/玩转linux系统/</loc>
     <lastmod>2026-12-08T08:58:42.983Z</lastmod>
   </url>
   <url>
-    <loc>https://pionee.com.cn/2026/08/26/My-New-Post/</loc>
-    <lastmod>2026-12-08T08:25:47.056Z</lastmod>
+    <loc>https://pionee.com.cn/2026/12/06/关于我的博客是怎么搭建的/</loc>
+    <lastmod>2026-12-08T09:01:43.477Z</lastmod>
   </url>
   <url>
     <loc>https://pionee.com.cn/2026/08/26/BY-NC-SA 许可协议/</loc>
     <lastmod>2026-12-08T09:56:52.283Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pionee.com.cn/2026/08/26/My-New-Post/</loc>
+    <lastmod>2026-12-08T08:25:47.056Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pionee.com.cn/resources/</loc>
+    <lastmod>2026-12-07T00:23:15.430Z</lastmod>
   </url>
   <url>
     <loc>https://pionee.com.cn/about/</loc>
@@ -29,15 +33,11 @@
     <lastmod>2026-12-08T07:02:13.309Z</lastmod>
   </url>
   <url>
-    <loc>https://pionee.com.cn/resources/</loc>
-    <lastmod>2026-12-07T00:23:15.430Z</lastmod>
-  </url>
-  <url>
     <loc>https://pionee.com.cn/tags/</loc>
     <lastmod>2026-12-07T10:48:47.031Z</lastmod>
   </url>
   <url>
     <loc>https://pionee.com.cn/archives/</loc>
-    <lastmod>2026-12-08T09:01:43.477Z</lastmod>
+    <lastmod>2026-12-08T08:58:42.983Z</lastmod>
   </url>
 </urlset>

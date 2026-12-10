@@ -543,7 +543,7 @@
 
 
 
-<script src="https://cdn.jsdelivr.net/gh/hustcc/canvas-nest.js@1.0.4/dist/canvas-nest.js" color="204,204,204" opacity="0.6" count="120"></script>
+<script src="/lib/canvas-nest/canvas-nest.min.js" color="0,255,127" opacity="0.45" count="90" zIndex="1"></script>
     </div>
   </footer>
 
@@ -1399,8 +1399,8 @@
     <div class="hw-title"><i class="fa fa-tags fa-fw"></i><a href="/tags/">标签</a></div>
     <div class="hw-tags">
       <a class="hw-tag" href="/tags/闲聊/" style="--h: 40">闲聊<span>2</span></a>
-      <a class="hw-tag" href="/tags/教程/" style="--h: 87">教程<span>1</span></a>
-      <a class="hw-tag" href="/tags/linux系统/" style="--h: 134">linux系统<span>1</span></a>
+      <a class="hw-tag" href="/tags/linux系统/" style="--h: 87">linux系统<span>1</span></a>
+      <a class="hw-tag" href="/tags/教程/" style="--h: 134">教程<span>1</span></a>
     </div>
   </div>
 
@@ -1408,8 +1408,8 @@
     <div class="hw-title"><i class="fa fa-th fa-fw"></i><a href="/categories/">分类</a></div>
     <ul class="hw-cats">
       <li><a href="/categories/教程/">教程</a><span class="count">2</span></li>
-      <li><a href="/categories/闲聊/">闲聊</a><span class="count">1</span></li>
       <li><a href="/categories/科普/">科普</a><span class="count">1</span></li>
+      <li><a href="/categories/闲聊/">闲聊</a><span class="count">1</span></li>
     </ul>
   </div>
 
@@ -2686,6 +2686,15 @@ body {
   background: linear-gradient(135deg, #0f0c29, #302b63, #24243e) !important;
   background-attachment: fixed !important;
   color: var(--text-color);
+}
+</style>
+<style>
+/* 粒子画布：铺在内容下面，但不能挡住点击 */
+canvas[id^="c_n"] {
+  pointer-events: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
 }
 </style>
 
