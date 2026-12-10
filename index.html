@@ -2823,6 +2823,17 @@ canvas[id^="c_n"] {
   top: 0 !important;
   left: 0 !important;
 }
+
+/* 窄屏一律不显示看板娘（JS 只在加载那一刻判断，这里兜住窗口缩放） */
+@media (max-width: 991px) {
+  #waifu,
+  #waifu-tips,
+  #waifu-tool,
+  #waifu-toggle,
+  #live2dcanvas {
+    display: none !important;
+  }
+}
 </style>
 
 <canvas id="bgLines" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
