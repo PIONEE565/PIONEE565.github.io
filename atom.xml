@@ -51,24 +51,6 @@
     <author>
       <name>阅处</name>
     </author>
-    <category term="闲聊" scheme="https://pionee.com.cn/categories/%E9%97%B2%E8%81%8A/"/>
-    <category term="闲聊" scheme="https://pionee.com.cn/tags/%E9%97%B2%E8%81%8A/"/>
-    <content>
-      <![CDATA[<p>这是我的第一篇博客，这个博客从此开始用来做教程和上传作品集，偶尔上传一些资源</p>]]>
-    </content>
-    <id>https://pionee.com.cn/2026/08/26/My-New-Post/</id>
-    <link href="https://pionee.com.cn/2026/08/26/My-New-Post/"/>
-    <published>2026-08-26T00:43:50.000Z</published>
-    <summary>
-      <![CDATA[<p>这是我的第一篇博客，这个博客从此开始用来做教程和上传作品集，偶尔上传一些资源</p>]]>
-    </summary>
-    <title>My New Post</title>
-    <updated>2026-12-08T08:25:47.056Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>阅处</name>
-    </author>
     <category term="科普" scheme="https://pionee.com.cn/categories/%E7%A7%91%E6%99%AE/"/>
     <category term="闲聊" scheme="https://pionee.com.cn/tags/%E9%97%B2%E8%81%8A/"/>
     <content>
@@ -82,5 +64,23 @@
     </summary>
     <title>My New Post</title>
     <updated>2026-12-08T09:56:52.283Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>阅处</name>
+    </author>
+    <category term="闲聊" scheme="https://pionee.com.cn/categories/%E9%97%B2%E8%81%8A/"/>
+    <category term="闲聊" scheme="https://pionee.com.cn/tags/%E9%97%B2%E8%81%8A/"/>
+    <content>
+      <![CDATA[<p>这是我的第一篇博客，这个博客从此开始用来做教程和上传作品集，偶尔上传一些资源</p>]]>
+    </content>
+    <id>https://pionee.com.cn/2026/08/26/My-New-Post/</id>
+    <link href="https://pionee.com.cn/2026/08/26/My-New-Post/"/>
+    <published>2026-08-26T00:43:50.000Z</published>
+    <summary>
+      <![CDATA[<p>这是我的第一篇博客，这个博客从此开始用来做教程和上传作品集，偶尔上传一些资源</p>]]>
+    </summary>
+    <title>My New Post</title>
+    <updated>2026-12-08T08:25:47.056Z</updated>
   </entry>
 </feed>

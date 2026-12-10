@@ -410,10 +410,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
+                <a href="/2026/08/26/My-New-Post/" rel="prev" title="My New Post">
+                  <i class="fa fa-angle-left"></i> My New Post
+                </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/08/26/My-New-Post/" rel="next" title="My New Post">
-                  My New Post <i class="fa fa-angle-right"></i>
+                <a href="/2026/12/06/%E5%85%B3%E4%BA%8E%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E5%BB%BA%E7%9A%84/" rel="next" title="关于我的博客是怎么搭建的">
+                  关于我的博客是怎么搭建的 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -1325,8 +1328,8 @@
     <div class="hw-title"><i class="fa fa-th fa-fw"></i><a href="/categories/">分类</a></div>
     <ul class="hw-cats">
       <li><a href="/categories/教程/">教程</a><span class="count">2</span></li>
-      <li><a href="/categories/闲聊/">闲聊</a><span class="count">1</span></li>
       <li><a href="/categories/科普/">科普</a><span class="count">1</span></li>
+      <li><a href="/categories/闲聊/">闲聊</a><span class="count">1</span></li>
     </ul>
   </div>
 
@@ -1885,7 +1888,7 @@
 
     setTimeout(function () {
       var s = document.createElement('script');
-      s.src = 'https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/autoload.js';
+      s.src = 'https://fastly.jsdelivr.net/npm/live2d-widget@1.0.1/dist/autoload.js';
       s.async = true;
       s.onerror = function () {
         console.warn('[live2d] 脚本加载失败，可能是 CDN 在当前网络不可达');
@@ -2208,16 +2211,18 @@
     var timer = setInterval(function () {
       tries++;
 
-      var canvas = document.getElementById('live2dcanvas');
-      var waifu = document.getElementById('waifu');
+      /* v1 的元素 id 可能和 v0 不同，用一组选择器一起兜 */
+      var nodes = document.querySelectorAll(
+        '#waifu, #live2dcanvas, canvas[id^="live2d"], canvas[class*="live2d"],' +
+        ' div[id^="live2d"], div[class*="live2d"]'
+      );
 
-      if (!canvas && !waifu) {
+      if (!nodes.length) {
         if (tries > 60) clearInterval(timer);
         return;
       }
 
-      [canvas, waifu].forEach(function (el) {
-        if (!el) return;
+      Array.prototype.forEach.call(nodes, function (el) {
         el.style.setProperty('left', 'auto', 'important');
         el.style.setProperty('right', '0px', 'important');
       });
@@ -2620,7 +2625,10 @@ canvas[id^="c_n"] {
   #waifu-tips,
   #waifu-tool,
   #waifu-toggle,
-  #live2dcanvas {
+  #live2dcanvas,
+  [id^="live2d"],
+  [class^="live2d"],
+  [class*=" live2d"] {
     display: none !important;
   }
 }
