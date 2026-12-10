@@ -295,7 +295,7 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/2026/08/26/BY-NC-SA%20%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE/" itemprop="url">
+          <a class="post-title-link" href="/2026/08/26/My-New-Post/" itemprop="url">
             <span itemprop="name">My New Post</span>
           </a>
       </div>
@@ -315,7 +315,7 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/2026/08/26/My-New-Post/" itemprop="url">
+          <a class="post-title-link" href="/2026/08/26/BY-NC-SA%20%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE/" itemprop="url">
             <span itemprop="name">My New Post</span>
           </a>
       </div>
@@ -1229,8 +1229,8 @@
     <div class="hw-title"><i class="fa fa-th fa-fw"></i><a href="/categories/">分类</a></div>
     <ul class="hw-cats">
       <li><a href="/categories/教程/">教程</a><span class="count">2</span></li>
-      <li><a href="/categories/科普/">科普</a><span class="count">1</span></li>
       <li><a href="/categories/闲聊/">闲聊</a><span class="count">1</span></li>
+      <li><a href="/categories/科普/">科普</a><span class="count">1</span></li>
     </ul>
   </div>
 
@@ -2406,6 +2406,107 @@
 
 .home-grid .pc-pin i {
   color: #00ff88;
+}
+</style>
+<style>
+/* 标签改成「彩色文字云」（参考 mizym 那种），首页左栏 + 标签页都生效 */
+.hw-tags {
+  display: block !important;
+  line-height: 2.2;
+}
+
+.hw-tag {
+  display: inline !important;
+  margin: 0 10px 0 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  font-size: 13px !important;
+  color: hsl(var(--h), 85%, 68%) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: text-shadow 0.15s ease;
+}
+
+.hw-tag span {
+  margin-left: 2px;
+  font-size: 0.75em;
+  opacity: 0.45;
+}
+
+.hw-tag:hover {
+  text-decoration: underline !important;
+  text-shadow: 0 0 10px currentColor;
+}
+
+.tag-cloud {
+  display: block !important;
+  line-height: 2.3;
+}
+
+.tag-chip {
+  display: inline !important;
+  margin: 0 12px 0 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  color: hsl(var(--h), 85%, 68%) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: text-shadow 0.15s ease;
+}
+
+.tag-chip:hover {
+  text-decoration: underline !important;
+  text-shadow: 0 0 12px currentColor;
+}
+
+.tag-chip .tag-count {
+  margin-left: 2px;
+  font-size: 0.7em;
+  opacity: 0.45;
+}
+</style>
+<style>
+/* 强制深色：不跟随系统主题（否则浅色系统的设备上会变白底） */
+:root {
+  color-scheme: dark;
+
+  --body-bg-color: #0f0c29;
+  --content-bg-color: #151526;
+  --card-bg-color: #1a1a2b;
+  --text-color: #cdd6f4;
+  --blockquote-color: #b9c0cc;
+  --link-color: #00d27f;
+  --link-hover-color: #00ff88;
+  --brand-color: #ffffff;
+  --brand-hover-color: #ffffff;
+  --selection-bg: #00ff88;
+  --selection-color: #0b141a;
+  --menu-item-bg-color: rgba(0, 255, 136, 0.12);
+  --theme-color: #0b0b12;
+
+  --btn-default-bg: rgba(255, 255, 255, 0.06);
+  --btn-default-color: #cdd6f4;
+  --btn-default-border-color: rgba(255, 255, 255, 0.15);
+  --btn-default-hover-bg: rgba(0, 255, 136, 0.15);
+  --btn-default-hover-color: #00ff88;
+  --btn-default-hover-border-color: rgba(0, 255, 136, 0.5);
+
+  --table-row-odd-bg-color: rgba(255, 255, 255, 0.03);
+  --table-row-hover-bg-color: rgba(0, 255, 136, 0.08);
+
+  --highlight-background: #14141f;
+  --highlight-foreground: #e6e6e6;
+  --highlight-gutter-background: #1d1d2b;
+  --highlight-gutter-foreground: #a0a0a0;
+}
+
+html,
+body {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e) !important;
+  background-attachment: fixed !important;
+  color: var(--text-color);
 }
 </style>
 
