@@ -1,6 +1,6 @@
 /* 渐变背景 */
 body {
-  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e) !important;
+  background: linear-gradient(135deg, #1a4250, #302b63, #24243e) !important;
 }
 
 /* 1. 将顶部区域整体改为左对齐 */
