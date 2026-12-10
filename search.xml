@@ -1,107 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<search> 
-  
-  
-    
-    <entry>
-      <title>玩转linux系统</title>
-      <link href="/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/"/>
-      <url>/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/</url>
-      
-        <content type="html"><![CDATA[<pre><code> 玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置</code></pre>]]></content>
-      
-      
+<search>
+  <entry>
+    <title>玩转linux系统</title>
+    <url>/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/</url>
+    <content><![CDATA[<pre><code> 玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置
+</code></pre>
+]]></content>
       <categories>
-          
-          <category> 教程 </category>
-          
+        <category>教程</category>
       </categories>
-      
-      
-        <tags>
-            
-            <tag> linux系统 </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>关于我的博客是怎么搭建的</title>
-      <link href="/2026/12/06/%E5%85%B3%E4%BA%8E%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E5%BB%BA%E7%9A%84/"/>
-      <url>/2026/12/06/%E5%85%B3%E4%BA%8E%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E5%BB%BA%E7%9A%84/</url>
-      
-        <content type="html"><![CDATA[<p>1</p>]]></content>
-      
-      
+      <tags>
+        <tag>linux系统</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>关于我的博客是怎么搭建的</title>
+    <url>/2026/12/06/%E5%85%B3%E4%BA%8E%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E5%BB%BA%E7%9A%84/</url>
+    <content><![CDATA[<p>1</p>
+]]></content>
       <categories>
-          
-          <category> 教程 </category>
-          
+        <category>教程</category>
       </categories>
-      
-      
-        <tags>
-            
-            <tag> 教程 </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>My New Post</title>
-      <link href="/2026/08/26/BY-NC-SA%20%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE/"/>
-      <url>/2026/08/26/BY-NC-SA%20%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE/</url>
-      
-        <content type="html"><![CDATA[<p>&emsp;&emsp;BY-NC-SA为创作许可协议，也可以叫做CC协议，是由美国非营利组织知识共享于2002年12月16日首次发布的公共版权许可协议 [1-2]。其最新版本CC4.0于2013年11月25日发布</p><p>&emsp;&emsp;2004年知识共享启动协议本地化计划，中国大陆于2006年3月正式发布简体中文版协议 [3-4] [6].<br>该协议包含姓名标示（BY）、非商业性（NC）、禁止改作（ND）和相同方式分享（SA）四项核心条款</p><p>&emsp;&emsp;自2002年发布首批许可以来，CC协议已被全球广泛采纳.其许可协议已覆盖全球900万个网站，作品总量逾25亿件，涵盖音乐、摄影、教育资源及科研成果  等多元领域。维基百科是使用CC协议最具代表性的案例之一.</p>]]></content>
-      
-      
+      <tags>
+        <tag>教程</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>My New Post</title>
+    <url>/2026/08/26/My-New-Post/</url>
+    <content><![CDATA[<p>这是我的第一篇博客，这个博客从此开始用来做教程和上传作品集，偶尔上传一些资源</p>
+]]></content>
       <categories>
-          
-          <category> 科普 </category>
-          
+        <category>闲聊</category>
       </categories>
-      
-      
-        <tags>
-            
-            <tag> 闲聊 </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>My New Post</title>
-      <link href="/2026/08/26/My-New-Post/"/>
-      <url>/2026/08/26/My-New-Post/</url>
-      
-        <content type="html"><![CDATA[<p>这是我的第一篇博客，这个博客从此开始用来做教程和上传作品集，偶尔上传一些资源</p>]]></content>
-      
-      
+      <tags>
+        <tag>闲聊</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>My New Post</title>
+    <url>/2026/08/26/BY-NC-SA%20%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE/</url>
+    <content><![CDATA[<p>&emsp;&emsp;BY-NC-SA为创作许可协议，也可以叫做CC协议，是由美国非营利组织知识共享于2002年12月16日首次发布的公共版权许可协议 [1-2]。其最新版本CC4.0于2013年11月25日发布</p>
+<p>&emsp;&emsp;2004年知识共享启动协议本地化计划，中国大陆于2006年3月正式发布简体中文版协议 [3-4] [6].<br>该协议包含姓名标示（BY）、非商业性（NC）、禁止改作（ND）和相同方式分享（SA）四项核心条款</p>
+<p>&emsp;&emsp;自2002年发布首批许可以来，CC协议已被全球广泛采纳.其许可协议已覆盖全球900万个网站，作品总量逾25亿件，涵盖音乐、摄影、教育资源及科研成果  等多元领域。维基百科是使用CC协议最具代表性的案例之一.</p>
+]]></content>
       <categories>
-          
-          <category> 闲聊 </category>
-          
+        <category>科普</category>
       </categories>
-      
-      
-        <tags>
-            
-            <tag> 闲聊 </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-  
-  
+      <tags>
+        <tag>闲聊</tag>
+      </tags>
+  </entry>
 </search>
