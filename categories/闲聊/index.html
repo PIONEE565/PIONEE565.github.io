@@ -1161,8 +1161,8 @@
     <div class="hw-title"><i class="fa fa-tags fa-fw"></i><a href="/tags/">标签</a></div>
     <div class="hw-tags">
       <a class="hw-tag" href="/tags/闲聊/" style="--h: 40">闲聊<span>2</span></a>
-      <a class="hw-tag" href="/tags/linux系统/" style="--h: 87">linux系统<span>1</span></a>
-      <a class="hw-tag" href="/tags/教程/" style="--h: 134">教程<span>1</span></a>
+      <a class="hw-tag" href="/tags/教程/" style="--h: 87">教程<span>1</span></a>
+      <a class="hw-tag" href="/tags/linux系统/" style="--h: 134">linux系统<span>1</span></a>
     </div>
   </div>
 
@@ -1728,14 +1728,34 @@
   (function () {
     if (window.matchMedia('(max-width: 991px)').matches) return;
 
-    setTimeout(function () {
+    var SOURCES = [
+      /* 你指定的 v1 地址（npm 上目前查不到 1.0.1，留着头一个试） */
+      'https://fastly.jsdelivr.net/npm/live2d-widget@1.0.1/dist/autoload.js',
+      /* 实测可用的 v0（GitHub 源） */
+      'https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/autoload.js',
+      /* 备用 CDN 节点 */
+      'https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/autoload.js'
+    ];
+
+    function load(index) {
+      if (index >= SOURCES.length) {
+        console.warn('[live2d] 所有源都加载失败，看板娘已跳过');
+        return;
+      }
+
       var s = document.createElement('script');
-      s.src = 'https://fastly.jsdelivr.net/npm/live2d-widget@1.0.1/dist/autoload.js';
+      s.src = SOURCES[index];
       s.async = true;
       s.onerror = function () {
-        console.warn('[live2d] 脚本加载失败，可能是 CDN 在当前网络不可达');
+        console.warn('[live2d] 加载失败，尝试下一个源：' + SOURCES[index]);
+        if (s.parentNode) s.parentNode.removeChild(s);
+        load(index + 1);
       };
       document.body.appendChild(s);
+    }
+
+    setTimeout(function () {
+      load(0);
     }, 2500);
   })();
 </script>

@@ -10,25 +10,7 @@
   <rights>All rights reserved 2026, 阅处</rights>
   <subtitle>个人博客</subtitle>
   <title>阅处</title>
-  <updated>2026-12-08T08:58:42.983Z</updated>
-  <entry>
-    <author>
-      <name>阅处</name>
-    </author>
-    <category term="教程" scheme="https://pionee.com.cn/categories/%E6%95%99%E7%A8%8B/"/>
-    <category term="linux系统" scheme="https://pionee.com.cn/tags/linux%E7%B3%BB%E7%BB%9F/"/>
-    <content>
-      <![CDATA[<pre><code> 玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置</code></pre>]]>
-    </content>
-    <id>https://pionee.com.cn/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/</id>
-    <link href="https://pionee.com.cn/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/"/>
-    <published>2026-12-06T12:30:00.000Z</published>
-    <summary>
-      <![CDATA[<pre><code>]]>
-    </summary>
-    <title>玩转linux系统</title>
-    <updated>2026-12-08T08:58:42.983Z</updated>
-  </entry>
+  <updated>2026-12-08T09:01:43.477Z</updated>
   <entry>
     <author>
       <name>阅处</name>
@@ -46,6 +28,24 @@
     </summary>
     <title>关于我的博客是怎么搭建的</title>
     <updated>2026-12-08T09:01:43.477Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>阅处</name>
+    </author>
+    <category term="教程" scheme="https://pionee.com.cn/categories/%E6%95%99%E7%A8%8B/"/>
+    <category term="linux系统" scheme="https://pionee.com.cn/tags/linux%E7%B3%BB%E7%BB%9F/"/>
+    <content>
+      <![CDATA[<pre><code> 玩转linux需要学会软件管理，shell脚本，虚拟机（这里首推VM），网络配置</code></pre>]]>
+    </content>
+    <id>https://pionee.com.cn/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/</id>
+    <link href="https://pionee.com.cn/2026/12/06/%E7%8E%A9%E8%BD%AClinux%E7%B3%BB%E7%BB%9F/"/>
+    <published>2026-12-06T12:30:00.000Z</published>
+    <summary>
+      <![CDATA[<pre><code>]]>
+    </summary>
+    <title>玩转linux系统</title>
+    <updated>2026-12-08T08:58:42.983Z</updated>
   </entry>
   <entry>
     <author>
